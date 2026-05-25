@@ -956,15 +956,7 @@
         <a href="#capabilities">Capabilities</a>
         <div class="nav-dropdown">
           <a href="#missions" class="nav-dropdown-trigger">Missions <span class="caret">▾</span></a>
-          <div class="nav-dropdown-menu">
-            <a href="bluespear.html"><span class="dd-id">M-006</span><span class="dd-name">BlueSpear · Avionics/CDH</span></a>
-            <a href="pending.html"><span class="dd-id">M-005</span><span class="dd-name">CubeSat Feasibility</span></a>
-            <a href="pending.html"><span class="dd-id">M-004</span><span class="dd-name">L1 High-Power Rocket</span></a>
-            <a href="pending.html"><span class="dd-id">M-003</span><span class="dd-name">Composites &amp; RF</span></a>
-            <a href="pending.html"><span class="dd-id">M-002</span><span class="dd-name">6-DOF Sim</span></a>
-            <div class="nav-dropdown-sep"></div>
-            <a href="#missions" class="dd-all">All missions →</a>
-          </div>
+          <div class="nav-dropdown-menu"><!-- built by shared.js --></div>
         </div>
         <a href="#education">Training</a>
         <a href="#contact">Contact</a>
@@ -1238,6 +1230,7 @@
               <li>Linux</li>
               <li>Windows</li>
               <li>Git / GitHub</li>
+              <li>Docker</li>
               <li>Cisco IOS</li>
               <li>Networking Basics</li>
               <li>Tensile Testing</li>
@@ -1296,7 +1289,47 @@
 
         <div class="missions">
 
-          <!-- MISSION 01 -->
+          <!-- MISSION · EAL-CORE01 -->
+          <article class="mission reveal">
+            <div class="mission-meta">
+              <span class="mission-id">M-007 · EAL-CORE01</span>
+              <span class="mission-status active"><span class="dot"></span>Operational v1</span>
+              <span class="mission-dates">MAY 2026 — PRESENT</span>
+            </div>
+            <div class="mission-body">
+              <div class="mission-role">Designer / Operator · Personal Infrastructure</div>
+              <h3 class="mission-title"><em>eal-core01</em> Infrastructure Node</h3>
+              <p class="mission-summary">
+                A hardened self-hosted infrastructure node built from a donated mini PC: a private
+                cloud for engineering files reachable from any of my devices, with zero public
+                internet exposure. Treated like an engineering build — requirements first, decisions
+                documented, behavior verified.
+              </p>
+              <ul class="mission-points">
+                <li>Designed a Tailnet-only access model with a deny-by-default firewall and a Docker backend bound to localhost — defense by not being reachable, not just by rules.</li>
+                <li>Deployed a Dockerized Nextcloud stack (MariaDB, Redis, cron) on Ubuntu Server with a deliberate live/backup storage split enforced at install time.</li>
+                <li>Verified the access boundary holds — confirmed off-Tailnet devices time out — and staged a backup-and-restore gate before calling the node trustworthy.</li>
+              </ul>
+            </div>
+            <aside class="mission-aside">
+              <div class="mission-aside-block">
+                <span class="mission-aside-label">Scope</span>
+                <div class="mission-tags">
+                  <span>Linux</span>
+                  <span>Docker</span>
+                  <span>Network Security</span>
+                  <span>Tailscale</span>
+                  <span>Systems Engineering</span>
+                  <span>Storage Architecture</span>
+                </div>
+              </div>
+              <a href="eal-core01.html" class="mission-link">
+                Mission Brief <span class="arrow"></span>
+              </a>
+            </aside>
+          </article>
+
+          <!-- MISSION · BLUESPEAR -->
           <article class="mission reveal">
             <div class="mission-meta">
               <span class="mission-id">M-006 · BLUESPEAR</span>
@@ -1338,7 +1371,7 @@
             </aside>
           </article>
 
-          <!-- MISSION 02 -->
+          <!-- MISSION · CUBESAT -->
           <article class="mission reveal">
             <div class="mission-meta">
               <span class="mission-id">M-005 · CUBESAT-FS</span>
@@ -1376,7 +1409,7 @@
             </aside>
           </article>
 
-          <!-- MISSION 03 -->
+          <!-- MISSION · L1-HPR -->
           <article class="mission reveal">
             <div class="mission-meta">
               <span class="mission-id">M-004 · L1-HPR</span>
@@ -1415,7 +1448,7 @@
             </aside>
           </article>
 
-          <!-- MISSION 04 -->
+          <!-- MISSION · NANOLAB -->
           <article class="mission reveal">
             <div class="mission-meta">
               <span class="mission-id">M-003 · NANOLAB</span>
@@ -1454,7 +1487,7 @@
             </aside>
           </article>
 
-          <!-- MISSION 05 -->
+          <!-- MISSION · MAE-3307 -->
           <article class="mission reveal">
             <div class="mission-meta">
               <span class="mission-id">M-002 · MAE-3307</span>
