@@ -1,15 +1,51 @@
 /* =================================================================
    ENDURANCE AERO LABS · SHARED JS
    Used by every page. Handles:
+     - SITE NAVIGATION (single source of truth — see MISSIONS below)
      - Footer timestamp
      - Scroll-reveal animations
      - Mission HUD (only activates if #hud element exists on page)
+     - Desktop dropdown (built from MISSIONS list)
      - Mobile menu (injected — no HTML changes needed per page)
      - Touch-friendly dropdown toggle
+
+   ►► TO ADD/EDIT A MISSION: edit the MISSIONS array at the top of
+      the IIFE below. That's the only place nav links are defined.
    =================================================================
 */
 
 (function () {
+  // ============================================================
+  // SITE NAVIGATION — SINGLE SOURCE OF TRUTH
+  // ------------------------------------------------------------
+  // Edit this ONE list when you add, rename, reorder, or
+  // re-point a mission. Every page's desktop dropdown AND the
+  // mobile menu rebuild from it automatically.
+  //
+  // To add a mission:   add a line below + create its .html file.
+  // To publish a draft: change its href from 'pending.html' to
+  //                     the real page (e.g. 'cubesat.html').
+  // Order top-to-bottom = order shown in the menu.
+  // ============================================================
+  const MISSIONS = [
+    { id: 'M-007', name: 'eal-core01 · Infrastructure Node', href: 'eal-core01.html' },
+    { id: 'M-006', name: 'BlueSpear · Avionics/CDH',         href: 'bluespear.html'  },
+    { id: 'M-005', name: 'CubeSat Feasibility',              href: 'pending.html'    },
+    { id: 'M-004', name: 'L1 High-Power Rocket',             href: 'pending.html'    },
+    { id: 'M-003', name: 'Composites & RF',                  href: 'pending.html'    },
+    { id: 'M-002', name: '6-DOF Sim',                        href: 'pending.html'    },
+  ];
+
+  // Are we on the homepage? If so, in-page section links can be bare
+  // hashes (#missions). On any other page they must be prefixed with
+  // index.html so the jump still lands on the homepage section.
+  const PAGE = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const ON_HOME = (PAGE === '' || PAGE === 'index.html');
+  const HOME_PREFIX = ON_HOME ? '' : 'index.html';
+
+  // Small helper: escape special chars for safe insertion as HTML
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
   // ----- Footer timestamp
   const ts = document.getElementById('ts');
   if (ts) {
@@ -85,26 +121,52 @@
       }
     }
 
-function updateHudBottomVisibility() {
-  const doc = document.documentElement;
+    function updateHudBottomVisibility() {
+      const doc = document.documentElement;
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const pageBottom = doc.scrollHeight;
+      const isAtBottom = Math.ceil(scrollBottom) >= pageBottom - 2;
+      hud.classList.toggle('bottom-hidden', isAtBottom);
+    }
 
-  const scrollBottom = window.scrollY + window.innerHeight;
-  const pageBottom = doc.scrollHeight;
+    function updateEverythingHud() {
+      updateHud();
+      updateHudBottomVisibility();
+    }
 
-  const isAtBottom = Math.ceil(scrollBottom) >= pageBottom - 2;
+    updateEverythingHud();
+    window.addEventListener('scroll', updateEverythingHud, { passive: true });
+    window.addEventListener('resize', updateEverythingHud);
+  }
 
-  hud.classList.toggle('bottom-hidden', isAtBottom);
-}
+  // ============================================================
+  // DESKTOP DROPDOWN — built from the MISSIONS list above
+  // The HTML only needs an empty <div class="nav-dropdown-menu">;
+  // this fills it. Runs before buildMobileMenu so the mobile menu
+  // (which reads the dropdown) inherits the same list for free.
+  // ============================================================
+  function buildDesktopDropdown() {
+    const menu = document.querySelector('.nav-dropdown-menu');
+    if (!menu) return;
 
-function updateEverythingHud() {
-  updateHud();
-  updateHudBottomVisibility();
-}
+    const items = MISSIONS.map(m =>
+      `<a href="${m.href}">` +
+        `<span class="dd-id">${esc(m.id)}</span>` +
+        `<span class="dd-name">${esc(m.name)}</span>` +
+      `</a>`
+    ).join('');
 
-updateEverythingHud();
+    menu.innerHTML =
+      items +
+      `<div class="nav-dropdown-sep"></div>` +
+      `<a href="${HOME_PREFIX}#missions" class="dd-all">All missions →</a>`;
 
-window.addEventListener('scroll', updateEverythingHud, { passive: true });
-window.addEventListener('resize', updateEverythingHud);
+    // Mark the current mission page's entry as active (amber)
+    const current = MISSIONS.find(m => m.href.toLowerCase() === PAGE);
+    if (current) {
+      const trigger = document.querySelector('.nav-dropdown-trigger');
+      if (trigger) trigger.classList.add('active');
+    }
   }
 
   // ============================================================
@@ -283,13 +345,16 @@ window.addEventListener('resize', updateEverythingHud);
     });
   }
 
-  // Run after DOM is ready
+  // Run after DOM is ready. Order matters: build the desktop dropdown
+  // first so the mobile menu (which reads it) inherits the same list.
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
+      buildDesktopDropdown();
       buildMobileMenu();
       setupTouchDropdown();
     });
   } else {
+    buildDesktopDropdown();
     buildMobileMenu();
     setupTouchDropdown();
   }
