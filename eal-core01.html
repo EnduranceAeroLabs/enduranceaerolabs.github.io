@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission Brief · M-007 eal-core01 — Endurance Aero Labs</title>
+  <meta name="description" content="Mission brief for eal-core01 — a secure self-hosted Endurance AeroLab infrastructure node providing private cloud storage, Tailnet-only HTTPS access, Dockerized services, hardened Linux firewalling, and a staged backup architecture." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="mission-brief.css">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/favicon-48.png">
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+  <link rel="manifest" href="assets/images/site.webmanifest">
+  <meta name="theme-color" content="#0B0E14">
+</head>
+<body>
+
+  <!-- ========================== NAV ========================== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand" aria-label="Endurance Aero Labs">
+        <span class="brand-mark"><span></span></span>
+        Endurance&nbsp;Aero&nbsp;Labs
+      </a>
+      <div class="nav-links">
+        <a href="about.html">Operator</a>
+        <a href="index.html#capabilities">Capabilities</a>
+        <div class="nav-dropdown">
+          <a href="index.html#missions" class="nav-dropdown-trigger active">Missions <span class="caret">▾</span></a>
+          <div class="nav-dropdown-menu">
+            <a href="eal-core01.html"><span class="dd-id">M-007</span><span class="dd-name">eal-core01 · Infrastructure Node</span></a>
+            <a href="bluespear.html"><span class="dd-id">M-006</span><span class="dd-name">BlueSpear · Avionics/CDH</span></a>
+            <a href="pending.html"><span class="dd-id">M-005</span><span class="dd-name">CubeSat Feasibility</span></a>
+            <a href="pending.html"><span class="dd-id">M-004</span><span class="dd-name">L1 High-Power Rocket</span></a>
+            <a href="pending.html"><span class="dd-id">M-003</span><span class="dd-name">Composites &amp; RF</span></a>
+            <a href="pending.html"><span class="dd-id">M-002</span><span class="dd-name">6-DOF Sim</span></a>
+            <div class="nav-dropdown-sep"></div>
+            <a href="index.html#missions" class="dd-all">All missions →</a>
+          </div>
+        </div>
+        <a href="index.html#education">Training</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div class="nav-status">
+        <span class="status-dot"></span>
+        Available · Summer&nbsp;2026
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <!-- ========================== BRIEF HERO ========================== -->
+    <section class="brief-hero">
+      <div class="container">
+        <div class="brief-crumbs reveal">
+          <a href="index.html">Mission Log</a>
+          <span class="sep">/</span>
+          <a href="index.html#missions">Active</a>
+          <span class="sep">/</span>
+          <span>M-007 · eal-core01</span>
+        </div>
+
+        <div class="brief-banner reveal">
+          <div>
+            <div class="brief-id-row">
+              <span>M-007</span><span class="pipe">·</span>
+              <span>eal-core01</span><span class="pipe">·</span>
+              <span class="status"><span class="dot"></span>Operational v1</span>
+            </div>
+            <h1 class="brief-title"><em>eal-core01</em> Infrastructure Node</h1>
+            <p class="brief-sub">Secure Self-Hosted Cloud · Tailnet-Only Services · Linux/Docker Operations</p>
+          </div>
+
+          <div class="brief-mark" aria-hidden="true">
+            <svg viewBox="0 0 140 140">
+              <g class="rot">
+                <circle cx="70" cy="70" r="64" stroke-dasharray="2 5" />
+                <text x="70" y="14" font-family="JetBrains Mono" font-size="6" fill="var(--accent)" text-anchor="middle" stroke="none">M-007</text>
+              </g>
+              <circle cx="70" cy="70" r="42" class="mute" />
+              <g transform="translate(70 70)">
+                <rect x="-22" y="-28" width="44" height="56" rx="5" class="fill" />
+                <rect x="-14" y="-18" width="28" height="6" fill="var(--bg)" opacity="0.8"/>
+                <rect x="-14" y="-6" width="28" height="6" fill="var(--bg)" opacity="0.65"/>
+                <rect x="-14" y="6" width="28" height="6" fill="var(--bg)" opacity="0.5"/>
+                <circle cx="0" cy="22" r="3" fill="var(--bg)" />
+              </g>
+              <line x1="70" y1="0" x2="70" y2="20" />
+              <line x1="70" y1="120" x2="70" y2="140" />
+              <line x1="0" y1="70" x2="20" y2="70" />
+              <line x1="120" y1="70" x2="140" y2="70" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="brief-facts reveal">
+          <div class="brief-fact">
+            <span class="brief-fact-label">Role</span>
+            <span class="brief-fact-value acc">Designer / Operator</span>
+          </div>
+          <div class="brief-fact">
+            <span class="brief-fact-label">Platform</span>
+            <span class="brief-fact-value">Ubuntu + Docker</span>
+          </div>
+          <div class="brief-fact">
+            <span class="brief-fact-label">Access</span>
+            <span class="brief-fact-value acc">Tailnet-Only HTTPS</span>
+          </div>
+          <div class="brief-fact">
+            <span class="brief-fact-label">Window</span>
+            <span class="brief-fact-value">MAY 2026 — PRESENT</span>
+          </div>
+          <div class="brief-fact">
+            <span class="brief-fact-label">Phase</span>
+            <span class="brief-fact-value acc">v1 Operational</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== 01 · OVERVIEW ========================== -->
+    <section class="brief">
+      <div class="container">
+        <header class="brief-section-head reveal">
+          <div class="brief-section-num">§ 01 · Overview</div>
+          <div>
+            <h2 class="brief-section-title">Mission <em>summary</em>.</h2>
+            <p class="brief-section-kicker">A low-cost, hardened private infrastructure node built from repurposed hardware.</p>
+          </div>
+        </header>
+
+        <div class="brief-two reveal">
+          <div class="brief-prose">
+            <p>
+              <strong>eal-core01</strong> is the first self-hosted Endurance AeroLab infrastructure node.
+              It began as a free HP EliteDesk Mini and was converted into a private cloud and services platform
+              for engineering files, school work, project documentation, iPhone/iPad/PC access, and future
+              internal Endurance AeroLab services.
+            </p>
+            <p>
+              The project was constrained by real budget pressure, limited drive bays, power use, data-safety
+              concerns, and the requirement that the server should not be exposed to public internet or untrusted
+              Wi-Fi/LAN clients. The final v1 architecture uses an internal SSD for live storage, a Dockerized
+              Nextcloud stack for cloud access, Tailscale for private remote networking, Tailscale Serve for HTTPS,
+              and a deny-by-default Linux firewall.
+            </p>
+            <p>
+              The result is not just a home file server. It is a documented infrastructure build: storage layout,
+              access-control model, firewall policy, reverse-proxy path, service containerization, client-device
+              onboarding, and a staged backup plan for the incoming 4&nbsp;TB external drive.
+            </p>
+          </div>
+
+          <aside class="brief-aside">
+            <div class="brief-aside-block">
+              <div class="brief-aside-label">At a Glance</div>
+              <ul class="brief-aside-list">
+                <li>Node <span class="acc">·</span> eal-core01</li>
+                <li>Hardware <span class="acc">·</span> HP EliteDesk 800 G3 Mini</li>
+                <li>CPU <span class="acc">·</span> Intel i5-7500T</li>
+                <li>Memory <span class="acc">·</span> 16 GB RAM</li>
+                <li>Storage <span class="acc">·</span> Crucial BX500 2 TB SSD</li>
+              </ul>
+            </div>
+            <div class="brief-aside-block">
+              <div class="brief-aside-label">Current Services</div>
+              <ul class="brief-aside-list">
+                <li>Nextcloud private cloud</li>
+                <li>Docker Compose stack</li>
+                <li>Tailscale remote access</li>
+                <li>Tailscale Serve HTTPS</li>
+                <li>Linux firewall hardening</li>
+                <li>AdGuard Home DNS filtering <span class="acc">·</span> service target / companion node service</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== 02 · REQUIREMENTS ========================== -->
+    <section class="brief">
+      <div class="container">
+        <header class="brief-section-head reveal">
+          <div class="brief-section-num">§ 02 · Requirements</div>
+          <div>
+            <h2 class="brief-section-title">Constraints &amp; <em>requirements</em>.</h2>
+            <p class="brief-section-kicker">Real-world requirements drove the architecture decisions more than raw specs.</p>
+          </div>
+        </header>
+
+        <div class="brief-two reveal">
+          <div class="brief-prose">
+            <ul>
+              <li><strong>REQ-01 · Private access only.</strong> The server must not require public port forwarding, open-internet exposure, or access from untrusted Wi-Fi/LAN clients.</li>
+              <li><strong>REQ-02 · Low-cost deployment.</strong> The project had to use a free donated mini PC and avoid a full NAS chassis or expensive multi-drive build.</li>
+              <li><strong>REQ-03 · Usable cloud interface.</strong> Files must be accessible through normal apps on Windows, iPhone, and iPad instead of requiring SSH for daily file work.</li>
+              <li><strong>REQ-04 · Live storage separation.</strong> User files should live on a dedicated data partition so uploads do not crowd the operating system partition.</li>
+              <li><strong>REQ-05 · Backup-ready architecture.</strong> The future 4&nbsp;TB external HDD must serve as backup storage, not as uncontrolled extra live storage.</li>
+              <li><strong>REQ-06 · Portfolio documentation.</strong> The build should produce evidence of Linux administration, Docker deployment, storage planning, firewalling, secure remote access, and practical systems engineering.</li>
+            </ul>
+          </div>
+
+          <aside class="brief-aside">
+            <div class="brief-aside-block">
+              <div class="brief-aside-label">Cost Reality</div>
+              <ul class="brief-aside-list">
+                <li>Donated mini PC reduced platform cost</li>
+                <li>2 TB SSD chosen for reliable live storage</li>
+                <li>4 TB HDD assigned to backup role</li>
+                <li>TrueNAS/OMV deferred due to hardware fit</li>
+                <li>No additional chassis or NAS appliance purchased</li>
+              </ul>
+            </div>
+            <div class="brief-aside-block">
+              <div class="brief-aside-label">Decision Principle</div>
+              <ul class="brief-aside-list">
+                <li>Use COTS hardware intelligently</li>
+                <li>Do not expose services publicly</li>
+                <li>Prefer recoverable/simple architecture</li>
+                <li>Separate live data from backups</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== 03 · ARCHITECTURE ========================== -->
+    <section class="brief">
+      <div class="container">
+        <header class="brief-section-head reveal">
+          <div class="brief-section-num">§ 03 · Architecture</div>
+          <div>
+            <h2 class="brief-section-title">System <em>architecture</em>.</h2>
+            <p class="brief-section-kicker">The current v1 access path and storage model.</p>
+          </div>
+        </header>
+
+        <div class="arch-block reveal">
+          <div class="arch-block-head">
+            <span class="arch-block-title">FIG · 01 — eal-core01 Private Cloud Architecture</span>
+            <span class="arch-block-meta">REV A · OPERATIONAL v1</span>
+          </div>
+
+          <div class="arch-svg-wrap">
+            <svg class="arch-svg" viewBox="0 0 900 500" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <marker id="arrow-eal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)" />
+                </marker>
+              </defs>
+              <style>
+                .box { fill: #11151E; stroke: var(--fg-soft); stroke-width: 0.8; }
+                .box-acc { fill: #11151E; stroke: var(--accent); stroke-width: 1.2; }
+                .box-warn { fill: #11151E; stroke: #5f6b7a; stroke-width: 0.8; stroke-dasharray: 4 4; }
+                .box-label { font-family: 'JetBrains Mono', monospace; font-size: 12px; fill: var(--fg); font-weight: 500; }
+                .box-sub { font-family: 'JetBrains Mono', monospace; font-size: 9px; fill: var(--fg-mute); letter-spacing: 0.1em; }
+                .box-id { font-family: 'JetBrains Mono', monospace; font-size: 9px; fill: var(--accent); letter-spacing: 0.14em; font-weight: 600; }
+                .line { stroke: var(--fg-soft); stroke-width: 0.8; fill: none; }
+                .line-acc { stroke: var(--accent); stroke-width: 1.2; fill: none; marker-end: url(#arrow-eal); }
+                .line-block { stroke: #5f6b7a; stroke-width: 1.0; stroke-dasharray: 5 5; fill: none; }
+                .line-label { font-family: 'JetBrains Mono', monospace; font-size: 9px; fill: var(--fg-mute); letter-spacing: 0.08em; }
+              </style>
+
+              <text x="20" y="22" class="box-id">FIG · 01 / EAL-CORE01 · PRIVATE CLOUD ACCESS MODEL</text>
+              <line x1="20" y1="30" x2="880" y2="30" stroke="var(--rule)" stroke-width="1" />
+
+              <!-- Clients -->
+              <rect class="box" x="35" y="70" width="155" height="68" />
+              <text x="48" y="92" class="box-id">CLIENT · 01</text>
+              <text x="48" y="112" class="box-label">Windows PC</text>
+              <text x="48" y="126" class="box-sub">NEXTCLOUD DESKTOP</text>
+
+              <rect class="box" x="35" y="165" width="155" height="68" />
+              <text x="48" y="187" class="box-id">CLIENT · 02</text>
+              <text x="48" y="207" class="box-label">iPhone / iPad</text>
+              <text x="48" y="221" class="box-sub">MOBILE CLIENTS</text>
+
+              <rect class="box-warn" x="35" y="292" width="155" height="68" />
+              <text x="48" y="314" class="box-id">BLOCKED · LAN</text>
+              <text x="48" y="334" class="box-label">Open Wi-Fi / LAN</text>
+              <text x="48" y="348" class="box-sub">NO DIRECT ACCESS</text>
+
+              <!-- Tailnet -->
+              <rect class="box-acc" x="265" y="100" width="185" height="130" />
+              <text x="280" y="124" class="box-id">TAILNET · ACCESS</text>
+              <text x="280" y="146" class="box-label">Tailscale</text>
+              <text x="280" y="164" class="box-sub">DEVICE AUTHORIZATION</text>
+              <text x="280" y="178" class="box-sub">ENCRYPTED OVERLAY</text>
+              <text x="280" y="192" class="box-sub">NO ROUTER PORT FORWARD</text>
+
+              <!-- Serve -->
+              <rect class="box-acc" x="525" y="100" width="195" height="130" />
+              <text x="540" y="124" class="box-id">HTTPS · FRONTEND</text>
+              <text x="540" y="146" class="box-label">Tailscale Serve</text>
+              <text x="540" y="164" class="box-sub">TAILNET ONLY</text>
+              <text x="540" y="178" class="box-sub">TS.NET CERTIFICATE</text>
+              <text x="540" y="192" class="box-sub">NO FUNNEL ENABLED</text>
+
+              <!-- Server -->
+              <rect class="box" x="525" y="282" width="195" height="86" />
+              <text x="540" y="306" class="box-id">DOCKER · BACKEND</text>
+              <text x="540" y="326" class="box-label">Nextcloud Stack</text>
+              <text x="540" y="344" class="box-sub">127.0.0.1:8080 ONLY</text>
+              <text x="540" y="358" class="box-sub">APP / DB / REDIS / CRON</text>
+
+              <!-- Storage -->
+              <rect class="box" x="290" y="318" width="168" height="75" />
+              <text x="304" y="342" class="box-id">STORAGE · LIVE</text>
+              <text x="304" y="362" class="box-label">/srv</text>
+              <text x="304" y="378" class="box-sub">2 TB SSD DATA PARTITION</text>
+              <text x="304" y="390" class="box-sub">NEXTCLOUD-DATA</text>
+
+              <rect class="box-warn" x="290" y="415" width="168" height="60" />
+              <text x="304" y="438" class="box-id">STORAGE · BACKUP</text>
+              <text x="304" y="458" class="box-label">WD Black 4 TB</text>
+              <text x="304" y="470" class="box-sub">PENDING CONFIGURATION</text>
+
+              <!-- Lines -->
+              <path d="M190 104 C220 104 235 130 265 145" class="line-acc" />
+              <path d="M190 199 C220 199 235 180 265 168" class="line-acc" />
+              <path d="M450 165 L525 165" class="line-acc" />
+              <path d="M622 230 L622 282" class="line-acc" />
+              <path d="M525 335 L458 355" class="line-acc" />
+              <path d="M374 393 L374 415" class="line" stroke-dasharray="4 4" />
+              <path d="M190 326 C235 326 245 326 275 326" class="line-block" />
+              <text class="line-label" x="212" y="318">DENIED BY UFW / NO BIND</text>
+
+              <!-- Firewall note -->
+              <rect class="box" x="735" y="282" width="125" height="86" />
+              <text x="748" y="306" class="box-id">UFW</text>
+              <text x="748" y="326" class="box-label">Firewall</text>
+              <text x="748" y="344" class="box-sub">DENY INCOMING</text>
+              <text x="748" y="358" class="box-sub">ALLOW TAILSCALE0</text>
+
+              <line x1="720" y1="325" x2="735" y2="325" class="line" />
+
+              <!-- Legend -->
+              <line x1="35" y1="485" x2="55" y2="485" class="line-acc" />
+              <text x="62" y="489" class="box-sub">AUTHORIZED PATH</text>
+              <line x1="200" y1="485" x2="220" y2="485" class="line-block" />
+              <text x="228" y="489" class="box-sub">DENIED / NOT EXPOSED</text>
+            </svg>
+          </div>
+
+          <div class="arch-caption">
+            <span class="acc">FIG · 01</span> · Current v1 network path. Authorized devices connect through the Tailnet
+            HTTPS URL. Tailscale Serve proxies to a localhost-only Docker backend, so the raw Nextcloud service is not
+            exposed on the LAN, public internet, or direct Tailnet HTTP port.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== 04 · TRADE STUDY ========================== -->
+    <section class="brief">
+      <div class="container">
+        <header class="brief-section-head reveal">
+          <div class="brief-section-num">§ 04 · Trade Results</div>
+          <div>
+            <h2 class="brief-section-title">Architecture <em>decision package</em>.</h2>
+            <p class="brief-section-kicker">Key decisions and why the final v1 was selected.</p>
+          </div>
+        </header>
+
+        <div class="reveal">
+          <p class="brief-prose" style="max-width: 76ch; font-size: 16px; line-height: 1.65; color: var(--fg-soft); margin: 0 0 24px;">
+            The architecture was selected against cost, drive-bay constraints, failure modes, remote-access risk,
+            setup complexity, and future backup requirements. The final solution prioritizes a reliable v1 over an
+            expensive multi-drive NAS build.
+          </p>
+
+          <div class="table-scroll">
+          <table class="trade-table">
+            <thead>
+              <tr>
+                <th>Decision Area</th>
+                <th>Selected Baseline</th>
+                <th>Why It Won</th>
+                <th>Open Closure Item</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="selected">
+                <td class="candidate">Operating System</td>
+                <td><strong style="color: var(--accent);">Ubuntu Server 24.04 LTS</strong></td>
+                <td>Better fit for a general-purpose infrastructure node running Docker, Tailscale, Nextcloud, and future services on mini-PC hardware.</td>
+                <td>Consider Ubuntu Pro and automatic security updates after backup is configured.</td>
+              </tr>
+              <tr class="selected">
+                <td class="candidate">Storage Layout</td>
+                <td><strong style="color: var(--accent);">Internal SSD live storage + external HDD backup</strong></td>
+                <td>Avoids using a USB HDD as the primary live drive while still using low-cost high-capacity HDD storage for backups.</td>
+                <td>Configure WD Black 4 TB as backup target and verify restore workflow.</td>
+              </tr>
+              <tr class="selected">
+                <td class="candidate">Remote Access</td>
+                <td><strong style="color: var(--accent);">Tailscale-only access</strong></td>
+                <td>Provides encrypted private access without router port forwarding, public DNS exposure, or open internet service publishing.</td>
+                <td>Keep Tailnet device list controlled and avoid enabling Funnel for this service.</td>
+              </tr>
+              <tr class="selected">
+                <td class="candidate">Web Frontend</td>
+                <td><strong style="color: var(--accent);">Tailscale Serve HTTPS</strong></td>
+                <td>Provides a valid HTTPS URL inside the Tailnet while keeping the Docker backend bound to localhost only.</td>
+                <td>Maintain Nextcloud trusted domain and reverse-proxy settings if hostname changes.</td>
+              </tr>
+              <tr>
+                <td class="candidate">NAS Platform</td>
+                <td>TrueNAS/OMV deferred</td>
+                <td>TrueNAS and OpenMediaVault were considered, but the HP Mini has limited internal drive capacity and the project needed flexible Docker services more than a ZFS appliance.</td>
+                <td>Revisit if a multi-bay chassis or dedicated storage appliance is obtained.</td>
+              </tr>
+              <tr>
+                <td class="candidate">DNS Filtering</td>
+                <td>AdGuard Home companion service</td>
+                <td>DNS filtering was selected as a useful private-network service for reducing ads, trackers, and unwanted DNS lookups across Tailnet-connected devices.</td>
+                <td>Re-deploy/verify after final backup storage is installed if not currently active after the OS reinstall.</td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+          <span class="table-scroll-hint">Swipe to view full matrix</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== 05 · SECURITY ========================== -->
+    <section class="brief">
+      <div class="container">
+        <header class="brief-section-head reveal">
+          <div class="brief-section-num">§ 05 · Security Model</div>
+          <div>
+            <h2 class="brief-section-title">Fortification &amp; <em>access control</em>.</h2>
+            <p class="brief-section-kicker">What is intentionally open, what is intentionally closed, and what still needs hardening.</p>
+          </div>
+        </header>
+
+        <div class="brief-two reveal">
+          <div class="brief-prose">
+            <p>
+              The node is designed around a <strong>private overlay network security boundary</strong>. Instead of exposing
+              Nextcloud to the public internet, the server is reachable only by devices authorized in the Tailnet.
+              The browser-facing service uses HTTPS through Tailscale Serve, while the Docker backend listens only on
+              <code>127.0.0.1:8080</code>.
+            </p>
+            <ul>
+              <li><strong>No public port forwarding.</strong> The router does not need inbound port rules for this service.</li>
+              <li><strong>No Tailscale Funnel.</strong> Funnel was intentionally avoided because it would expose the service to the public internet.</li>
+              <li><strong>UFW deny-by-default firewall.</strong> Incoming traffic is denied by default; Tailnet traffic is allowed through <code>tailscale0</code>.</li>
+              <li><strong>Localhost-only backend.</strong> Docker publishes Nextcloud only to <code>127.0.0.1:8080</code>, preventing direct LAN/Tailnet HTTP access to the raw backend.</li>
+              <li><strong>Reverse-proxy awareness.</strong> Nextcloud was configured with trusted proxies, forwarded headers, HTTPS overwrite protocol, official host, and official CLI URL.</li>
+              <li><strong>Data-directory permissions.</strong> The Nextcloud data directory is owned by the container web user, preventing casual terminal edits from the normal Linux account.</li>
+            </ul>
+          </div>
+
+          <aside class="brief-aside">
+            <div class="brief-aside-block">
+              <div class="brief-aside-label">Verified Behavior</div>
+              <ul class="brief-aside-list">
+                <li><span class="acc">✓</span> HTTPS Tailnet URL works</li>
+                <li><span class="acc">✓</span> Phone disconnected from Tailscale timed out</li>
+                <li><span class="acc">✓</span> Docker backend bound to localhost</li>
+                <li><span class="acc">✓</span> UFW active</li>
+                <li><span class="acc">✓</span> No Funnel configured</li>
+              </ul>
+            </div>
+            <div class="brief-aside-block">
+              <div class="brief-aside-label">Hardening Still Open</div>
+              <ul class="brief-aside-list">
+                <li>Enable 2FA after client stability</li>
+                <li>Move SSH to key-based login</li>
+                <li>Consider disabling SSH password login</li>
+                <li>Configure backup and restore tests</li>
+                <li>Consider Ubuntu Pro / unattended upgrades</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== 06 · STORAGE ========================== -->
+    <section class="brief">
+      <div class="container">
+        <header class="brief-section-head reveal">
+          <div class="brief-section-num">§ 06 · Storage</div>
+          <div>
+            <h2 class="brief-section-title">Live data &amp; <em>backup plan</em>.</h2>
+            <p class="brief-section-kicker">How the 2 TB live SSD and 4 TB external HDD are intended to work together.</p>
+          </div>
+        </header>
+
+        <div class="brief-two reveal">
+          <div class="brief-prose">
+            <p>
+              The Crucial BX500 2&nbsp;TB SSD is the live storage device. Ubuntu uses a custom partition layout:
+              a root partition for the operating system, Docker, applications, and logs, and a separate
+              <code>/srv</code> partition for served data.
+            </p>
+            <p>
+              Nextcloud stores active user files under <code>/srv/nextcloud-data</code>. The WD Black 4&nbsp;TB external
+              HDD is reserved for backup and restore validation when it arrives. It is intentionally not treated
+              as extra live storage yet, because live storage without backup would simply create a larger failure domain.
+            </p>
+            <ul>
+              <li><strong>Live storage:</strong> internal SSD, <code>/srv/nextcloud-data</code></li>
+              <li><strong>Application/config:</strong> <code>/opt/eal/nextcloud</code></li>
+              <li><strong>Future backup target:</strong> WD Black 4&nbsp;TB mounted as a dedicated backup volume</li>
+              <li><strong>Backup scope:</strong> Nextcloud data, Docker Compose files, environment file, app HTML volume, MariaDB data or database dumps, and restore notes</li>
+            </ul>
+          </div>
+
+          <aside class="brief-aside">
+            <div class="brief-aside-block">
+              <div class="brief-aside-label">Filesystem Baseline</div>
+              <ul class="brief-aside-list">
+                <li><code>/boot/efi</code> <span class="acc">·</span> UEFI boot</li>
+                <li><code>/</code> <span class="acc">·</span> OS / Docker / apps</li>
+                <li><code>/srv</code> <span class="acc">·</span> live cloud data</li>
+              </ul>
+            </div>
+            <div class="brief-aside-block">
+              <div class="brief-aside-label">Backup Targets</div>
+              <ul class="brief-aside-list">
+                <li><code>/srv/nextcloud-data</code></li>
+                <li><code>/opt/eal/nextcloud</code></li>
+                <li>MariaDB dump</li>
+                <li>Restore procedure notes</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== 07 · VERIFICATION ========================== -->
+    <section class="brief">
+      <div class="container">
+        <header class="brief-section-head reveal">
+          <div class="brief-section-num">§ 07 · Verification</div>
+          <div>
+            <h2 class="brief-section-title">Tests &amp; <em>evidence</em>.</h2>
+            <p class="brief-section-kicker">Verification performed before treating the node as usable storage.</p>
+          </div>
+        </header>
+
+        <div class="timeline reveal">
+          <div class="tl-item done">
+            <div class="tl-date">MAY 2026</div>
+            <h3 class="tl-title">Fresh Ubuntu Server install completed</h3>
+            <p class="tl-body">
+              Installed Ubuntu Server on the Crucial BX500 with a custom layout: EFI boot, root partition,
+              and dedicated /srv live-data partition.
+            </p>
+            <span class="tl-tag">CLOSED</span>
+          </div>
+
+          <div class="tl-item done">
+            <div class="tl-date">MAY 2026</div>
+            <h3 class="tl-title">Docker and container stack verified</h3>
+            <p class="tl-body">
+              Installed Docker and Docker Compose, verified container execution, deployed MariaDB, Redis,
+              Nextcloud app, and Nextcloud cron containers.
+            </p>
+            <span class="tl-tag">CLOSED</span>
+          </div>
+
+          <div class="tl-item done">
+            <div class="tl-date">MAY 2026</div>
+            <h3 class="tl-title">Tailscale-only HTTPS access established</h3>
+            <p class="tl-body">
+              Configured Tailscale Serve with a tailnet-only HTTPS URL and moved the raw Docker backend to
+              localhost-only binding.
+            </p>
+            <span class="tl-tag">CLOSED</span>
+          </div>
+
+          <div class="tl-item done">
+            <div class="tl-date">MAY 2026</div>
+            <h3 class="tl-title">Client devices connected</h3>
+            <p class="tl-body">
+              Connected Windows PC, iPhone, and iPad clients. Enabled virtual files on Windows to avoid
+              downloading the full cloud dataset to limited local PC storage.
+            </p>
+            <span class="tl-tag">CLOSED</span>
+          </div>
+
+          <div class="tl-item done">
+            <div class="tl-date">MAY 2026</div>
+            <h3 class="tl-title">Upload path verified</h3>
+            <p class="tl-body">
+              Uploaded a test PDF through the Nextcloud web interface and verified that it landed under
+              the /srv-backed Nextcloud data directory.
+            </p>
+            <span class="tl-tag">CLOSED</span>
+          </div>
+
+          <div class="tl-item now">
+            <div class="tl-date">NEXT</div>
+            <h3 class="tl-title">Backup drive and restore verification</h3>
+            <p class="tl-body">
+              Configure the WD Black 4 TB drive as a backup target, write a backup procedure, perform the
+              first backup, and verify that the backup can be restored.
+            </p>
+            <span class="tl-tag now">OPEN</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== 08 · FOLDER TREE ========================== -->
+    <section class="brief">
+      <div class="container">
+        <header class="brief-section-head reveal">
+          <div class="brief-section-num">§ 08 · File Architecture</div>
+          <div>
+            <h2 class="brief-section-title">Cloud folder <em>architecture</em>.</h2>
+            <p class="brief-section-kicker">A project-contained tree designed to avoid global tool buckets.</p>
+          </div>
+        </header>
+
+        <div class="brief-two reveal">
+          <div class="brief-prose">
+            <p>
+              The Nextcloud folder tree is organized around domains and projects rather than tools.
+              MATLAB, Python, CAD, screenshots, reports, and test data belong inside the class or project
+              that produced them. This avoids global folders like “MATLAB” becoming unstructured dumping grounds.
+            </p>
+            <pre style="white-space: pre-wrap; font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--fg-soft); background: rgba(255,255,255,0.03); border: 1px solid var(--rule); padding: 18px; overflow:auto;">00_Inbox
+01_School
+02_Endurance_AeroLab
+03_Engineering_Projects
+04_Reference_Library
+05_Photos_and_Media
+06_Personal_Documents
+07_Archives_and_Exports
+08_Shared
+09_System_and_Config
+99_Temporary</pre>
+            <p>
+              The most important project-contained folder is <strong>eal-core01_Infrastructure_Node</strong>,
+              which stores architecture notes, build logs, security notes, screenshots, commands/configuration
+              notes, backup planning, restore tests, lessons learned, and this website write-up.
+            </p>
+          </div>
+
+          <aside class="brief-aside">
+            <div class="brief-aside-block">
+              <div class="brief-aside-label">Design Rule</div>
+              <ul class="brief-aside-list">
+                <li>Project files stay inside project folders</li>
+                <li>Reference material goes to Reference Library</li>
+                <li>Temporary files go to 99_Temporary</li>
+                <li>Unsorted files start in 00_Inbox</li>
+                <li>System exports go to 09_System_and_Config</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== 09 · PORTFOLIO ASSETS ========================== -->
+    <section class="brief">
+      <div class="container">
+        <header class="brief-section-head reveal">
+          <div class="brief-section-num">§ 09 · Portfolio Evidence</div>
+          <div>
+            <h2 class="brief-section-title">Recommended <em>images &amp; diagrams</em>.</h2>
+            <p class="brief-section-kicker">What to add before publishing the page as a complete portfolio artifact.</p>
+          </div>
+        </header>
+
+        <div class="brief-two reveal">
+          <div class="brief-prose">
+            <ul>
+              <li><strong>Hardware photo.</strong> A clean photo of the HP EliteDesk Mini on your desk or inside its future 3D-printed enclosure.</li>
+              <li><strong>Storage photo.</strong> A photo showing the Crucial BX500 installation and, later, the WD Black 4 TB backup drive.</li>
+              <li><strong>Architecture diagram.</strong> Replace or supplement FIG&nbsp;01 with a polished diagram showing clients, Tailnet, Tailscale Serve, Docker, Nextcloud, /srv, and backup drive.</li>
+              <li><strong>Security screenshot.</strong> Screenshot of Tailscale Serve status showing “tailnet only,” plus Docker Compose showing <code>127.0.0.1:8080</code>.</li>
+              <li><strong>Nextcloud screenshot.</strong> A sanitized screenshot of the folder tree with no personal documents visible.</li>
+              <li><strong>Backup verification screenshot.</strong> Add after the WD drive arrives: backup script output and restore-test evidence.</li>
+            </ul>
+            <p>
+              Sensitive details should be redacted before publishing: Tailnet identifiers, private IPs if desired,
+              usernames, passwords, tokens, exact file names for personal documents, and any logs containing private data.
+            </p>
+          </div>
+
+          <aside class="brief-aside">
+            <div class="brief-aside-block">
+              <div class="brief-aside-label">Add Later</div>
+              <ul class="brief-aside-list">
+                <li>Backup workflow diagram</li>
+                <li>Restore test result</li>
+                <li>3D enclosure render/photo</li>
+                <li>AdGuard dashboard screenshot if redeployed</li>
+                <li>Power draw measurement</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== 10 · MY ROLE ========================== -->
+    <section class="brief">
+      <div class="container">
+        <header class="brief-section-head reveal">
+          <div class="brief-section-num">§ 10 · My Role</div>
+          <div>
+            <h2 class="brief-section-title">What <em>I actually did</em>.</h2>
+            <p class="brief-section-kicker">Specific responsibilities and engineering value.</p>
+          </div>
+        </header>
+
+        <div class="brief-two reveal">
+          <div class="brief-prose">
+            <p>
+              I designed and deployed the node end-to-end: hardware selection under budget constraints, Ubuntu Server
+              installation, custom partitioning, Docker Compose deployment, Nextcloud configuration, Tailnet-only HTTPS
+              access, firewall hardening, client onboarding, and the backup architecture plan.
+            </p>
+            <ul>
+              <li><strong>Systems engineering.</strong> Converted a vague “NAS/private cloud” idea into requirements, constraints, tradeoffs, and a staged architecture.</li>
+              <li><strong>Linux administration.</strong> Installed and configured Ubuntu Server, SSH, UFW, storage partitions, permissions, and service directories.</li>
+              <li><strong>Containerization.</strong> Deployed Nextcloud with MariaDB, Redis, and cron using Docker Compose.</li>
+              <li><strong>Network security.</strong> Limited access to Tailscale devices, avoided public port forwarding, avoided Funnel, and moved the backend to localhost-only binding.</li>
+              <li><strong>Operational planning.</strong> Defined the live-storage/backup-storage separation and prepared the next phase for backup and restore verification.</li>
+            </ul>
+          </div>
+
+          <aside class="brief-aside">
+            <div class="brief-aside-block">
+              <div class="brief-aside-label">Toolchain</div>
+              <ul class="brief-aside-list">
+                <li>Ubuntu Server</li>
+                <li>Docker Compose</li>
+                <li>Nextcloud</li>
+                <li>MariaDB / Redis</li>
+                <li>Tailscale / Serve</li>
+                <li>UFW firewall</li>
+                <li>Bash / SSH</li>
+              </ul>
+            </div>
+            <div class="brief-aside-block">
+              <div class="brief-aside-label">Evidence Package</div>
+              <ul class="brief-aside-list">
+                <li>Build log</li>
+                <li>Docker Compose config</li>
+                <li>Firewall rules</li>
+                <li>Tailscale Serve status</li>
+                <li>Storage layout screenshots</li>
+                <li>Backup plan and restore test pending</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== BRIEF FOOT ========================== -->
+    <section class="brief-foot">
+      <div class="container">
+        <div class="brief-foot-grid">
+          <p class="brief-foot-left">
+            End of brief. This infrastructure node is operational v1; backup verification is the next closure gate.
+          </p>
+          <div class="brief-foot-actions">
+            <a href="index.html#missions" class="brief-action">← Back to Mission Log</a>
+            <a href="index.html#contact" class="brief-action primary">Open a Channel →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div>© 2026 · Christian Ibarra</div>
+        <div>M-007 · eal-core01 · Mission Brief</div>
+        <div>Last Update · <span id="ts">2026-05-24</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shared.js"></script>
+</body>
+</html>
