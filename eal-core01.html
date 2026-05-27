@@ -192,17 +192,30 @@
           </div>
         </header>
 
-        <div class="brief-two reveal">
-          <div class="brief-prose">
-            <ul>
-              <li><strong>REQ-01 · Private access only.</strong> No public port forwarding, no open-internet exposure, no access from untrusted Wi-Fi or LAN clients.</li>
-              <li><strong>REQ-02 · Low-cost deployment.</strong> Use the donated mini PC. No multi-drive NAS chassis, no appliance purchase.</li>
-              <li><strong>REQ-03 · Usable cloud interface.</strong> Files reachable through normal apps on Windows, iPhone, and iPad — not SSH for daily work.</li>
-              <li><strong>REQ-04 · Live-storage separation.</strong> User files live on a dedicated data partition so uploads never crowd the OS partition.</li>
-              <li><strong>REQ-05 · Backup-ready by design.</strong> The future 4&nbsp;TB external drive is a backup target, not uncontrolled extra live storage.</li>
-              <li><strong>REQ-06 · Evidence trail.</strong> The build must produce demonstrable proof of Linux administration, containerization, storage planning, firewalling, and secure remote access.</li>
-            </ul>
-          </div>
+<div class="brief-two reveal">
+  <div class="brief-prose">
+    <ul>
+      <li><strong>REQ-001 · Tailnet Access.</strong> The eal-core01 infrastructure node shall provide user-facing cloud services only to devices authenticated to the authorized Tailnet.</li>
+
+      <li><strong>REQ-002 · Public Exposure Prevention.</strong> The eal-core01 infrastructure node shall not require public router port forwarding, Tailscale Funnel, or public DNS exposure for normal user access.</li>
+
+      <li><strong>REQ-003 · Untrusted Network Isolation.</strong> The eal-core01 infrastructure node shall prevent unauthenticated devices on the local area network, open Wi-Fi networks, or the public internet from directly accessing the Nextcloud web service.</li>
+
+      <li><strong>REQ-004 · Client File Access.</strong> The eal-core01 infrastructure node shall provide file access through standard Nextcloud clients on Windows, IOS, and Linux</li>
+
+      <li><strong>REQ-005 · Localhost Backend Binding.</strong> The Nextcloud web backend shall bind to <code>127.0.0.1:8080</code> so that the raw application port is not directly exposed on the local area network or Tailnet.</li>
+
+      <li><strong>REQ-006 · Live Data Partitioning.</strong> The eal-core01 infrastructure node shall store active Nextcloud user data on a dedicated <code>/srv</code> data partition separate from the operating-system root partition.</li>
+
+      <li><strong>REQ-007 · Containerized Service Deployment.</strong> The eal-core01 infrastructure node shall deploy Nextcloud, MariaDB, Redis, and Nextcloud cron as Docker Compose services.</li>
+
+      <li><strong>REQ-008 · DNS Filtering Service.</strong> The eal-core01 infrastructure node shall provide DNS-level filtering for Tailnet-connected client devices using AdGuard Home.</li>
+
+      <li><strong>REQ-009 · Backup Role Separation.</strong> The external 4&nbsp;TB drive shall be used as a backup target and shall not be treated as primary live storage until backup execution and restore verification are completed.</li>
+
+      <li><strong>REQ-010 · Verification Evidence.</strong> The eal-core01 infrastructure node shall maintain verification evidence for service status, firewall posture, access-path behavior, storage layout, client connectivity, DNS filtering behavior, and backup/restore status.</li>
+    </ul>
+  </div>
 
           <aside class="brief-aside">
             <div class="brief-aside-block">
