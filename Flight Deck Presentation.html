@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flight Deck × Blueprint — Christian Ibarra · Presentation Mode</title>
+  <meta name="description" content="Slide-based flight-deck/blueprint presentation of Christian Ibarra's aerospace engineering work — with copy-paste slide templates." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="flightdeck/deck.css">
+</head>
+<body>
+  <!-- ===========================================================
+       HOW TO ADD A SLIDE
+       Every slide is one <section class="slide"> inside #deck.
+       Duplicate any section below, edit its content, and set:
+         data-section  — rail + title-block label   e.g. "§04 · CUBESAT"
+         data-phase    — flight phase readout        e.g. "STAGING"
+         data-alt      — altitude 0–100 (optional)   drives the ALT gauge
+         data-sheet    — top dimension label (optional, else uses section)
+       Charts: put data-chart-slot data-chart="avionicsDiagram" on a div
+       (chart names: trajectoryChart linkBudgetChart flightSimChart
+        quaternionChart rfChart avionicsDiagram networkDiagram).
+       Sheet number, ALT gauge, ticks, rail and clock all update on their own.
+       A copy-paste BLANK template of every layout is in a comment at the
+       very bottom of #deck.
+       =========================================================== -->
+
+  <div class="stage-wrap" id="stageWrap">
+    <div class="stage" id="stage">
+      <div class="paper"></div>
+
+      <!-- ============ SLIDES ============ -->
+      <div class="deck" id="deck" data-move="fwd">
+
+        <!-- ═════════ TEMPLATE · TITLE ═════════ centered drawing-number title -->
+        <section class="slide t-title" data-screen-label="01 Title" data-section="IGNITION" data-phase="PRE-FLIGHT" data-alt="0" data-sheet="Title Sheet">
+          <div class="s-pad center">
+            <div class="eyebrow" data-r style="--i:0">Flight Profile · Operator CIB · M-2026</div>
+            <h1 class="big-name" data-r style="--i:1">Christian <em>Ibarra</em></h1>
+            <svg class="dim-rule" width="560" height="16" data-r="fade" style="--i:3">
+              <line class="r draw" style="--len:560" x1="0" y1="8" x2="560" y2="8"/>
+              <line class="cap" x1="0" y1="2" x2="0" y2="14"/><line class="cap" x1="560" y1="2" x2="560" y2="14"/>
+            </svg>
+            <div class="role-line" data-r style="--i:4">AEROSPACE ENGINEERING · UT ARLINGTON · AVIONICS / GNC</div>
+            <div class="chip-row" data-r style="--i:5">
+              <div class="chip"><span class="chip-k">Position</span><span class="chip-v">Avionics &amp; CDH Lead</span></div>
+              <div class="chip"><span class="chip-k">Affiliation</span><span class="chip-v">AIAA · UTA</span></div>
+              <div class="chip"><span class="chip-k">Grad</span><span class="chip-v">May 2027</span></div>
+            </div>
+            <div class="hint" data-r style="--i:7">▸ Press → or space to advance · F for fullscreen</div>
+          </div>
+        </section>
+
+        <!-- ═════════ TEMPLATE · SECTION DIVIDER ═════════ big sheet number, chapter break -->
+        <section class="slide t-divider" data-screen-label="02 Divider" data-section="§01 · WHO" data-phase="LIFTOFF" data-alt="8">
+          <div class="s-pad mid">
+            <div class="eyebrow" data-r style="--i:0">Section 01</div>
+            <div class="divider-no" data-r style="--i:1">01</div>
+            <div class="divider-name" data-r style="--i:2">Who I am</div>
+            <div class="divider-note" data-r style="--i:3">Operator intake — background, focus, eligibility</div>
+          </div>
+        </section>
+
+        <!-- ═════════ TEMPLATE · STATEMENT / WHO ═════════ portrait + fact grid -->
+        <section class="slide t-statement" data-screen-label="03 Who" data-section="§01 · WHO" data-phase="LIFTOFF" data-alt="14">
+          <div class="s-pad mid">
+            <div class="eyebrow" data-r style="--i:0">§01 · Who I am</div>
+            <h2 class="head" data-r style="--i:1">I build the boxes that have to work <em>the moment power goes on.</em></h2>
+            <div class="two-col" style="--ratio:300px 1fr">
+              <div class="port" data-r style="--i:2">
+                <div class="slot has-img" style="background-image:url(assets/images/portrait.jpg)">
+                  <span class="slot-corner tl"></span><span class="slot-corner tr"></span><span class="slot-corner bl"></span><span class="slot-corner br"></span>
+                </div>
+              </div>
+              <div class="fact-list">
+                <div class="fact" data-r style="--i:3"><span class="fact-k">School</span><span class="fact-v">UT Arlington — B.S. Aerospace Eng.</span></div>
+                <div class="fact" data-r style="--i:4"><span class="fact-k">Minors</span><span class="fact-v">Mechanical · Space Systems Eng.</span></div>
+                <div class="fact" data-r style="--i:5"><span class="fact-k">Focus</span><span class="fact-v">Avionics · CDH · GNC · Dynamics · I&amp;T</span></div>
+                <div class="fact" data-r style="--i:6"><span class="fact-k">Clearance</span><span class="fact-v">U.S. Citizen — ITAR eligible</span></div>
+                <div class="fact" data-r style="--i:7"><span class="fact-k">Languages</span><span class="fact-v">English (native) · Spanish (fluent)</span></div>
+                <div class="fact" data-r style="--i:8"><span class="fact-k">Open to</span><span class="fact-v">Summer 2026 — Avionics / GNC / Systems</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═════════ TEMPLATE · POINTS ═════════ headline + bullet list + chips -->
+        <section class="slide t-points" data-screen-label="04 Team" data-section="§02 · TEAM" data-phase="ASCENT" data-alt="24">
+          <div class="s-pad mid">
+            <div class="eyebrow" data-r style="--i:0">§02 · The team — AIAA at UTA</div>
+            <h2 class="head" data-r style="--i:1">Where engineering students <em>fly real hardware.</em></h2>
+            <ul class="points">
+              <li data-r style="--i:2">Officer &amp; Professional Events Coordinator for a <strong>530+ member</strong> aerospace org, working a 20-officer leadership team.</li>
+              <li data-r style="--i:3">AIAA runs student launch vehicles, CubeSats and propulsion — not just slides.</li>
+              <li data-r style="--i:4">This is where my path turns from coursework to a mission with a launch date — and I lead one of them.</li>
+            </ul>
+            <div class="chip-row" data-r style="--i:5">
+              <div class="chip"><span class="chip-k">Members</span><span class="chip-v">530+</span></div>
+              <div class="chip"><span class="chip-k">Role</span><span class="chip-v">Officer · Events</span></div>
+              <div class="chip"><span class="chip-k">Since</span><span class="chip-v">Feb 2024</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═════════ TEMPLATE · PROJECT / STAR ═════════ project header + STAR + visual (chart or slot) -->
+        <section class="slide t-project" data-screen-label="05 BlueSpear" data-section="§03 · BLUESPEAR" data-phase="MAX-Q" data-alt="42" data-sheet="Avionics — BlueSpear">
+          <div class="s-pad mid">
+            <div class="proj-head" data-r style="--i:0">
+              <span class="proj-id">M-006 · BLUESPEAR</span>
+              <span class="proj-status active"><span class="d"></span>Active</span>
+              <span class="proj-dates">FEB 2026 — PRESENT</span>
+            </div>
+            <div class="proj-role" data-r style="--i:1">Avionics &amp; CDH Lead · AIAA at UTA</div>
+            <h2 class="head sm" data-r style="--i:2">Avionics that can <em>command, log, and survive</em> the flight.</h2>
+            <div class="proj-grid" style="--vis:500px">
+              <div class="proj-left">
+                <div class="star">
+                  <div class="star-row" data-r style="--i:3"><span class="star-k">S</span><div><span class="star-lab">Situation</span><p class="star-txt">100 km on student hardware — every gram and volt is flight-critical.</p></div></div>
+                  <div class="star-row" data-r style="--i:4"><span class="star-k">T</span><div><span class="star-lab">Task</span><p class="star-txt">Own avionics &amp; CDH: prove the flight computer can run the mission.</p></div></div>
+                  <div class="star-row" data-r style="--i:5"><span class="star-k">A</span><div><span class="star-lab">Action</span><p class="star-txt">Architected the data bus, flight-computer trade, redundancy split &amp; hazard analysis.</p></div></div>
+                  <div class="star-row" data-r style="--i:6"><span class="star-k">R</span><div><span class="star-lab">Result</span><p class="star-txt">A review-ready baseline: doc control, ECO logic, traceable decisions.</p></div></div>
+                </div>
+                <div class="chip-row" data-r style="--i:7">
+                  <div class="chip"><span class="chip-k">Target</span><span class="chip-v">100 km</span></div>
+                  <div class="chip"><span class="chip-k">Log</span><span class="chip-v">50 Hz</span></div>
+                  <div class="chip"><span class="chip-k">Redundancy</span><span class="chip-v">Primary + Backup</span></div>
+                </div>
+              </div>
+              <div class="proj-right" data-r="fade" style="--i:3" data-chart-slot data-chart="avionicsDiagram" data-w="500" data-h="290"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═════════ TEMPLATE · BIG METRIC ═════════ one hero number -->
+        <section class="slide t-metric" data-screen-label="06 Apogee" data-section="§03 · PROFILE" data-phase="APOGEE" data-alt="100" data-sheet="Target Profile">
+          <div class="s-pad mid">
+            <div class="eyebrow" data-r style="--i:0">§03 · The design driver</div>
+            <div class="metric-wrap">
+              <div class="metric-val" data-r style="--i:1">100<span class="u"> km</span></div>
+              <div class="metric-cap" data-r style="--i:2">Target apogee — the Kármán line</div>
+              <p class="metric-sub" data-r style="--i:3">Boost, coast, and apogee at 100 km is the number that anchors everything: power budget, logging duration, and recovery timing. Every avionics decision traces back to surviving this curve.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═════════ TEMPLATE · PROJECT / STAR (chart variant) ═════════ -->
+        <section class="slide t-project" data-screen-label="07 CubeSat" data-section="§04 · CUBESAT" data-phase="STAGING" data-alt="88">
+          <div class="s-pad mid">
+            <div class="proj-head" data-r style="--i:0">
+              <span class="proj-id">M-005 · CUBESAT-FS</span>
+              <span class="proj-status complete"><span class="d"></span>Complete</span>
+              <span class="proj-dates">JAN — DEC 2025</span>
+            </div>
+            <div class="proj-role" data-r style="--i:1">Communications Team · AIAA</div>
+            <h2 class="head sm" data-r style="--i:2">Closing the <em>link budget</em> on a small-sat mission.</h2>
+            <div class="proj-grid">
+              <div class="proj-left">
+                <div class="star">
+                  <div class="star-row" data-r style="--i:3"><span class="star-k">S</span><div><span class="star-lab">Situation</span><p class="star-txt">A year-long CubeSat feasibility study needed a defensible comms path.</p></div></div>
+                  <div class="star-row" data-r style="--i:4"><span class="star-k">T</span><div><span class="star-lab">Task</span><p class="star-txt">Own communications — turn mission intent into an RF architecture.</p></div></div>
+                  <div class="star-row" data-r style="--i:5"><span class="star-k">A</span><div><span class="star-lab">Action</span><p class="star-txt">Derived downlink volume &amp; pass timing; ran a COTS radio/antenna trade study.</p></div></div>
+                  <div class="star-row" data-r style="--i:6"><span class="star-k">R</span><div><span class="star-lab">Result</span><p class="star-txt">A positive-margin baseline with documented assumptions for design review.</p></div></div>
+                </div>
+                <div class="chip-row" data-r style="--i:7">
+                  <div class="chip"><span class="chip-k">Band</span><span class="chip-v">UHF</span></div>
+                  <div class="chip"><span class="chip-k">Margin</span><span class="chip-v">+8.5 dB</span></div>
+                  <div class="chip"><span class="chip-k">Span</span><span class="chip-v">12 mo</span></div>
+                </div>
+              </div>
+              <div class="proj-right" data-r="fade" style="--i:3" data-chart-slot data-chart="linkBudgetChart" data-w="560" data-h="300"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═════════ TEMPLATE · PROJECT / STAR (chart variant) ═════════ -->
+        <section class="slide t-project" data-screen-label="08 6-DOF" data-section="§05 · 6-DOF" data-phase="COAST" data-alt="72">
+          <div class="s-pad mid">
+            <div class="proj-head" data-r style="--i:0">
+              <span class="proj-id">M-002 · MAE-3307</span>
+              <span class="proj-status complete"><span class="d"></span>Complete</span>
+              <span class="proj-dates">JAN — MAY 2025</span>
+            </div>
+            <div class="proj-role" data-r style="--i:1">Spacecraft Attitude Dynamics &amp; Control</div>
+            <h2 class="head sm" data-r style="--i:2">A quaternion <em>6-DOF</em> spacecraft, simulated.</h2>
+            <div class="proj-grid">
+              <div class="proj-left">
+                <div class="star">
+                  <div class="star-row" data-r style="--i:3"><span class="star-k">S</span><div><span class="star-lab">Situation</span><p class="star-txt">Coursework demanded real attitude &amp; orbital dynamics, not toy models.</p></div></div>
+                  <div class="star-row" data-r style="--i:4"><span class="star-k">T</span><div><span class="star-lab">Task</span><p class="star-txt">Build verified orbital-propagation, attitude and rendezvous models.</p></div></div>
+                  <div class="star-row" data-r style="--i:5"><span class="star-k">A</span><div><span class="star-lab">Action</span><p class="star-txt">Implemented a quaternion-based 6-DOF simulation in MATLAB &amp; Simulink.</p></div></div>
+                  <div class="star-row" data-r style="--i:6"><span class="star-k">R</span><div><span class="star-lab">Result</span><p class="star-txt">Damped attitude response verified against analytical cases.</p></div></div>
+                </div>
+                <div class="chip-row" data-r style="--i:7">
+                  <div class="chip"><span class="chip-k">Model</span><span class="chip-v">6-DOF</span></div>
+                  <div class="chip"><span class="chip-k">State</span><span class="chip-v">Quaternion</span></div>
+                  <div class="chip"><span class="chip-k">Tool</span><span class="chip-v">MATLAB / Simulink</span></div>
+                </div>
+              </div>
+              <div class="proj-right" data-r="fade" style="--i:3" data-chart-slot data-chart="quaternionChart" data-w="560" data-h="300"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═════════ TEMPLATE · DIAGRAM / SPEC ═════════ large schematic + caption -->
+        <section class="slide t-diagram" data-screen-label="09 Infra" data-section="§06 · EAL-CORE01" data-phase="STATION-KEEP" data-alt="22" data-sheet="Infrastructure Node">
+          <div class="s-pad mid">
+            <div class="proj-head" data-r style="--i:0">
+              <span class="proj-id">M-007 · EAL-CORE01</span>
+              <span class="proj-status active"><span class="d"></span>Operational</span>
+              <span class="proj-dates">MAY 2026 — PRESENT</span>
+            </div>
+            <div class="proj-role" data-r style="--i:1">Designer / Operator · Personal Infrastructure</div>
+            <h2 class="head sm" data-r style="--i:2">A hardened <em>infrastructure node</em>, engineered like flight gear.</h2>
+            <div class="proj-grid" style="--vis:540px">
+              <div class="proj-left">
+                <ul class="points tight">
+                  <li data-r style="--i:3"><strong>Tailnet-only access</strong> — no public exposure; off-mesh devices simply time out.</li>
+                  <li data-r style="--i:4">Deny-by-default firewall; Dockerized Nextcloud bound to localhost.</li>
+                  <li data-r style="--i:5">Live / backup storage split — verified the boundary holds, by design.</li>
+                </ul>
+                <div class="chip-row" data-r style="--i:6">
+                  <div class="chip"><span class="chip-k">Access</span><span class="chip-v">Tailnet-only</span></div>
+                  <div class="chip"><span class="chip-k">Stack</span><span class="chip-v">Docker / Nextcloud</span></div>
+                </div>
+              </div>
+              <div class="proj-right" data-r="fade" style="--i:3" data-chart-slot data-chart="networkDiagram" data-w="540" data-h="300"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═════════ TEMPLATE · FULL-BLEED IMAGE ═════════ photo with caption overlay -->
+        <section class="slide t-image" data-screen-label="10 L1 Flown" data-section="§07 · L1-HPR" data-phase="DOWNRANGE" data-alt="54" data-sheet="Flown Hardware">
+          <div class="s-pad">
+            <div class="bleed">
+              <div class="slot">
+                <span class="slot-corner tl"></span><span class="slot-corner tr"></span><span class="slot-corner bl"></span><span class="slot-corner br"></span>
+                <span class="slot-tag">▢ L1-HPR · LAUNCH / RECOVERY PHOTO</span>
+              </div>
+            </div>
+            <div class="cap">
+              <div class="eyebrow" data-r style="--i:0">M-004 · L1-HPR · Flown · Nov 2025</div>
+              <h2 class="head" data-r style="--i:1">Designed, built, and <em>flew</em> it — end to end.</h2>
+              <p class="lead" data-r style="--i:2">Level-1 certification, solo: sized in OpenRocket &amp; SolidWorks (CG/CP, motor), built and integrated recovery — clean launch, safe recovery.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═════════ TEMPLATE · MONTAGE / CAPABILITIES ═════════ three labeled columns -->
+        <section class="slide t-montage" data-screen-label="11 Toolchain" data-section="§08 · TOOLCHAIN" data-phase="TELEMETRY" data-alt="12">
+          <div class="s-pad mid">
+            <div class="eyebrow" data-r style="--i:0">§08 · Working envelope</div>
+            <h2 class="head" data-r style="--i:1">The <em>toolchain</em> behind the missions.</h2>
+            <div class="cap-cols">
+              <div class="cap-col" data-r style="--i:2">
+                <div class="cap-col-h"><span class="cap-id">CAP·01</span><span class="cap-name">Programming</span></div>
+                <div class="cap-chips"><span class="cap-chip">Python</span><span class="cap-chip">MATLAB</span><span class="cap-chip">C</span><span class="cap-chip">C++</span><span class="cap-chip">Bash</span><span class="cap-chip">LaTeX</span></div>
+              </div>
+              <div class="cap-col" data-r style="--i:3">
+                <div class="cap-col-h"><span class="cap-id">CAP·02</span><span class="cap-name">Engineering SW</span></div>
+                <div class="cap-chips"><span class="cap-chip">Simulink</span><span class="cap-chip">SolidWorks</span><span class="cap-chip">Fusion 360</span><span class="cap-chip">Altium</span><span class="cap-chip">ANSYS Fluent</span><span class="cap-chip">OpenRocket</span></div>
+              </div>
+              <div class="cap-col" data-r style="--i:4">
+                <div class="cap-col-h"><span class="cap-id">CAP·03</span><span class="cap-name">Tools &amp; Systems</span></div>
+                <div class="cap-chips"><span class="cap-chip">Linux</span><span class="cap-chip">Git</span><span class="cap-chip">Docker</span><span class="cap-chip">Cisco IOS</span><span class="cap-chip">Networking</span><span class="cap-chip">Tensile Testing</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═════════ TEMPLATE · CONTACT ═════════ channels + availability (closing slide) -->
+        <section class="slide t-contact" data-screen-label="12 Contact" data-section="§09 · GROUND STATION" data-phase="RECOVERY" data-alt="0" data-sheet="Ground Station">
+          <div class="s-pad center">
+            <div class="eyebrow" data-r style="--i:0">§09 · Open a channel</div>
+            <h2 class="big-name" data-r style="--i:1;font-size:96px">Let's talk <em>flight hardware.</em></h2>
+            <div class="channels">
+              <a class="channel" data-r style="--i:2" href="/cdn-cgi/l/email-protection#0b66792568637962787f626a6562696a79796a4b6c666a626725686466"><span class="ch-k">Email</span><span class="ch-v"><span class="__cf_email__" data-cfemail="670a1549040f150e14130e06090e050615150627000a060e0b4904080a">[email&#160;protected]</span></span><span class="ch-a">→</span></a>
+              <a class="channel" data-r style="--i:3" href="https://linkedin.com/in/ibarra-christian" target="_blank" rel="noopener"><span class="ch-k">LinkedIn</span><span class="ch-v">linkedin.com/in/ibarra-christian</span><span class="ch-a">→</span></a>
+              <a class="channel" data-r style="--i:4" href="https://github.com/EnduranceAeroLabs" target="_blank" rel="noopener"><span class="ch-k">GitHub</span><span class="ch-v">github.com/EnduranceAeroLabs</span><span class="ch-a">→</span></a>
+            </div>
+            <div class="avail" data-r style="--i:6"><span class="d"></span>Available · Summer 2026 — Avionics · GNC · Trajectory · Systems</div>
+          </div>
+        </section>
+
+        <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script type="text/html" id="slide-templates">
+        <!-- BLANK TEMPLATE LIBRARY — copy any <section> block out of this
+             script tag, paste it as a sibling above inside #deck, fill it in. -->
+
+        <section class="slide t-title" data-section="SECTION" data-phase="PHASE" data-alt="0" data-sheet="Sheet Label">
+          <div class="s-pad center">
+            <div class="eyebrow" data-r style="--i:0">Eyebrow line</div>
+            <h1 class="big-name" data-r style="--i:1">First <em>Last</em></h1>
+            <svg class="dim-rule" width="560" height="16" data-r="fade" style="--i:3">
+              <line class="r draw" style="--len:560" x1="0" y1="8" x2="560" y2="8"/>
+              <line class="cap" x1="0" y1="2" x2="0" y2="14"/><line class="cap" x1="560" y1="2" x2="560" y2="14"/>
+            </svg>
+            <div class="role-line" data-r style="--i:4">ROLE · ORG · FOCUS</div>
+            <div class="chip-row" data-r style="--i:5">
+              <div class="chip"><span class="chip-k">Key</span><span class="chip-v">Value</span></div>
+            </div>
+            <div class="hint" data-r style="--i:7">▸ Hint line</div>
+          </div>
+        </section>
+
+        <section class="slide t-divider" data-section="§0X · NAME" data-phase="PHASE" data-alt="10">
+          <div class="s-pad mid">
+            <div class="eyebrow" data-r style="--i:0">Section 0X</div>
+            <div class="divider-no" data-r style="--i:1">0X</div>
+            <div class="divider-name" data-r style="--i:2">Chapter title</div>
+            <div class="divider-note" data-r style="--i:3">One-line description of the section</div>
+          </div>
+        </section>
+
+        <section class="slide t-statement" data-section="§0X · WHO" data-phase="PHASE" data-alt="14">
+          <div class="s-pad mid">
+            <div class="eyebrow" data-r style="--i:0">Eyebrow</div>
+            <h2 class="head" data-r style="--i:1">A headline with an <em>emphasis</em> span.</h2>
+            <div class="two-col" style="--ratio:300px 1fr">
+              <div class="port" data-r style="--i:2">
+                <div class="slot has-img" style="background-image:url(assets/images/portrait.jpg)">
+                  <span class="slot-corner tl"></span><span class="slot-corner tr"></span><span class="slot-corner bl"></span><span class="slot-corner br"></span>
+                </div>
+              </div>
+              <div class="fact-list">
+                <div class="fact" data-r style="--i:3"><span class="fact-k">Key</span><span class="fact-v">Value</span></div>
+                <div class="fact" data-r style="--i:4"><span class="fact-k">Key</span><span class="fact-v">Value</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide t-points" data-section="§0X · TOPIC" data-phase="PHASE" data-alt="24">
+          <div class="s-pad mid">
+            <div class="eyebrow" data-r style="--i:0">Eyebrow</div>
+            <h2 class="head" data-r style="--i:1">Headline with <em>emphasis.</em></h2>
+            <ul class="points">
+              <li data-r style="--i:2">Point one — use <strong>strong</strong> for the key phrase.</li>
+              <li data-r style="--i:3">Point two.</li>
+              <li data-r style="--i:4">Point three.</li>
+            </ul>
+            <div class="chip-row" data-r style="--i:5">
+              <div class="chip"><span class="chip-k">Key</span><span class="chip-v">Value</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide t-project" data-section="§0X · PROJECT" data-phase="PHASE" data-alt="42" data-sheet="Sheet Label">
+          <div class="s-pad mid">
+            <div class="proj-head" data-r style="--i:0">
+              <span class="proj-id">M-00X · CODENAME</span>
+              <span class="proj-status active"><span class="d"></span>Active</span>
+              <span class="proj-dates">DATES</span>
+            </div>
+            <div class="proj-role" data-r style="--i:1">Role · Org</div>
+            <h2 class="head sm" data-r style="--i:2">One-line project thesis with <em>emphasis.</em></h2>
+            <div class="proj-grid">
+              <div class="proj-left">
+                <div class="star">
+                  <div class="star-row" data-r style="--i:3"><span class="star-k">S</span><div><span class="star-lab">Situation</span><p class="star-txt">…</p></div></div>
+                  <div class="star-row" data-r style="--i:4"><span class="star-k">T</span><div><span class="star-lab">Task</span><p class="star-txt">…</p></div></div>
+                  <div class="star-row" data-r style="--i:5"><span class="star-k">A</span><div><span class="star-lab">Action</span><p class="star-txt">…</p></div></div>
+                  <div class="star-row" data-r style="--i:6"><span class="star-k">R</span><div><span class="star-lab">Result</span><p class="star-txt">…</p></div></div>
+                </div>
+                <div class="chip-row" data-r style="--i:7">
+                  <div class="chip"><span class="chip-k">Key</span><span class="chip-v">Value</span></div>
+                </div>
+              </div>
+              <!-- visual: a chart … -->
+              <div class="proj-right" data-r="fade" style="--i:3" data-chart-slot data-chart="trajectoryChart" data-w="560" data-h="300"></div>
+              <!-- …or an image slot instead of the chart div above:
+              <div class="proj-right" data-r="fade" style="--i:3">
+                <div class="slot" style="aspect-ratio:4/3">
+                  <span class="slot-corner tl"></span><span class="slot-corner tr"></span><span class="slot-corner bl"></span><span class="slot-corner br"></span>
+                  <span class="slot-tag">▢ PROJECT IMAGE</span>
+                </div>
+              </div> -->
+            </div>
+          </div>
+        </section>
+
+        <section class="slide t-metric" data-section="§0X · METRIC" data-phase="PHASE" data-alt="100" data-sheet="Sheet Label">
+          <div class="s-pad mid">
+            <div class="eyebrow" data-r style="--i:0">Eyebrow</div>
+            <div class="metric-wrap">
+              <div class="metric-val" data-r style="--i:1">000<span class="u"> unit</span></div>
+              <div class="metric-cap" data-r style="--i:2">What the number is</div>
+              <p class="metric-sub" data-r style="--i:3">Why it matters, in one or two sentences.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide t-diagram" data-section="§0X · SPEC" data-phase="PHASE" data-alt="30" data-sheet="Sheet Label">
+          <div class="s-pad mid">
+            <div class="proj-head" data-r style="--i:0">
+              <span class="proj-id">M-00X · CODENAME</span>
+              <span class="proj-status complete"><span class="d"></span>Complete</span>
+              <span class="proj-dates">DATES</span>
+            </div>
+            <div class="proj-role" data-r style="--i:1">Role · Org</div>
+            <h2 class="head sm" data-r style="--i:2">Thesis with <em>emphasis.</em></h2>
+            <div class="proj-grid" style="--vis:540px">
+              <div class="proj-left">
+                <ul class="points tight">
+                  <li data-r style="--i:3">Point.</li>
+                  <li data-r style="--i:4">Point.</li>
+                </ul>
+              </div>
+              <div class="proj-right" data-r="fade" style="--i:3" data-chart-slot data-chart="avionicsDiagram" data-w="540" data-h="300"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide t-montage" data-section="§0X · TOPIC" data-phase="PHASE" data-alt="12">
+          <div class="s-pad mid">
+            <div class="eyebrow" data-r style="--i:0">Eyebrow</div>
+            <h2 class="head" data-r style="--i:1">Headline with <em>emphasis.</em></h2>
+            <div class="cap-cols">
+              <div class="cap-col" data-r style="--i:2">
+                <div class="cap-col-h"><span class="cap-id">CAP·01</span><span class="cap-name">Group</span></div>
+                <div class="cap-chips"><span class="cap-chip">Item</span><span class="cap-chip">Item</span></div>
+              </div>
+              <div class="cap-col" data-r style="--i:3">
+                <div class="cap-col-h"><span class="cap-id">CAP·02</span><span class="cap-name">Group</span></div>
+                <div class="cap-chips"><span class="cap-chip">Item</span></div>
+              </div>
+              <div class="cap-col" data-r style="--i:4">
+                <div class="cap-col-h"><span class="cap-id">CAP·03</span><span class="cap-name">Group</span></div>
+                <div class="cap-chips"><span class="cap-chip">Item</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="slide t-image" data-section="§0X · IMAGE" data-phase="PHASE" data-alt="50" data-sheet="Sheet Label">
+          <div class="s-pad">
+            <div class="bleed">
+              <div class="slot">
+                <span class="slot-corner tl"></span><span class="slot-corner tr"></span><span class="slot-corner bl"></span><span class="slot-corner br"></span>
+                <span class="slot-tag">▢ FULL-BLEED IMAGE</span>
+              </div>
+            </div>
+            <div class="cap">
+              <div class="eyebrow" data-r style="--i:0">Eyebrow</div>
+              <h2 class="head" data-r style="--i:1">Caption headline with <em>emphasis.</em></h2>
+              <p class="lead" data-r style="--i:2">Supporting sentence over the image.</p>
+            </div>
+          </div>
+        </section>
+
+        </script>
+
+      </div><!-- /#deck -->
+
+      <!-- console scanline texture + transition sweep -->
+      <div class="scanlines"></div>
+      <div class="scan" id="scan"></div>
+
+      <!-- ============ FLIGHT-DECK HUD ============ -->
+      <div class="hud">
+        <div class="hud-top">
+          <div class="hud-cluster"><span class="hud-dot"></span><span>EAL · OPERATOR FILE</span><span class="hud-sep">/</span><span>CIB</span></div>
+          <div class="hud-cluster"><span>MET</span><span class="v" id="hMet">T+ 00:00:00</span></div>
+          <div class="hud-cluster"><span>PHASE</span><span class="v" id="hPhase">PRE-FLIGHT</span></div>
+        </div>
+      </div>
+
+      <!-- ============ BLUEPRINT DIMENSION LINE ============ -->
+      <div class="dim-top">
+        <span class="dcap"></span><span class="dl"></span>
+        <span class="dt" id="dimLabel">ENDURANCE AERO LABS · TITLE SHEET</span>
+        <span class="dl"></span><span class="dcap"></span>
+      </div>
+
+      <!-- corner brackets -->
+      <span class="brk tl"></span><span class="brk tr"></span><span class="brk bl"></span><span class="brk br"></span>
+
+      <!-- ============ ALTITUDE STRIP ============ -->
+      <div class="hud-bottom">
+        <span>ALT</span><span class="v" id="hAlt">000%</span>
+        <div class="hud-bar"><div class="hud-bar-fill" id="hFill"></div></div>
+        <div class="hud-ticks" id="hudTicks"></div>
+      </div>
+
+      <!-- ============ BLUEPRINT TITLE BLOCK ============ -->
+      <div class="titleblock">
+        <div class="tb-cell"><span class="tb-k">Operator</span><span class="tb-v">C. IBARRA</span></div>
+        <div class="tb-cell"><span class="tb-k">Sheet</span><span class="tb-v acc" id="tbSheet">01 / 12</span></div>
+        <div class="tb-cell"><span class="tb-k">Section</span><span class="tb-v" id="tbSection">IGNITION</span></div>
+        <div class="tb-cell"><span class="tb-k">Phase</span><span class="tb-v" id="tbPhase">PRE-FLIGHT</span></div>
+      </div>
+    </div>
+
+    <!-- waypoint rail -->
+    <div class="rail" id="rail"></div>
+
+    <!-- prev / next -->
+    <button class="nav-arrow prev" id="navPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><polyline points="15 5 8 12 15 19"></polyline></svg></button>
+    <button class="nav-arrow next" id="navNext" aria-label="Next"><svg viewBox="0 0 24 24"><polyline points="9 5 16 12 9 19"></polyline></svg></button>
+
+    <!-- foot controls -->
+    <div class="stage-foot">
+      <span class="c-counter" id="cCounter"><span class="acc">01</span> / 12</span>
+      <div class="c-bar" id="cBar"><div class="c-bar-fill" id="cBarFill"></div></div>
+      <button class="c-btn" id="btnFull">⤢ Fullscreen</button>
+      <button class="c-btn" id="cRestart">↺ Restart</button>
+    </div>
+  </div>
+
+  <script src="flightdeck/charts.js"></script>
+  <script src="flightdeck/deck.js"></script>
+</body>
+</html>
