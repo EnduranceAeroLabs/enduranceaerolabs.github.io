@@ -93,7 +93,7 @@
     hPhase.textContent=phase;
     countTo(hAlt,alt);
     hFill.style.width=alt+'%';
-    dimLabel.textContent='ENDURANCE AERO LABS · '+sheet.toUpperCase();
+    dimLabel.textContent='ENDURANCE AEROLAB · '+sheet.toUpperCase();
     tbSheet.textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');
     tbSection.textContent=shortLabel(sec);
     tbPhase.textContent=phase;
