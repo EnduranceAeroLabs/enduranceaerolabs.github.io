@@ -132,35 +132,15 @@
           <div class="brief-section-num">§ 01 · Overview</div>
           <div>
             <h2 class="brief-section-title">Mission <em>summary</em>.</h2>
-            <p class="brief-section-kicker">What we're building, what my formal subsystem owns, and where the work extends into vehicle-level integration.</p>
+            <p class="brief-section-kicker">What the team is building, what my subsystem owns, and where my work reaches into the whole vehicle.</p>
           </div>
         </header>
 
         <div class="brief-two reveal">
           <div class="brief-prose">
-            <p>
-              <strong>Project BlueSpear</strong> is AIAA at UTA's student space launch
-              vehicle program. The program objective is to safely design, build, test,
-              and operate a rocket that exceeds the <strong>Kármán line</strong> —
-              100 km above mean sea level — with engineering margins.
-            </p>
-            <p>
-              I serve as the <strong>Avionics &amp; Command and Data Handling (CDH) Lead</strong>.
-              Formally, CDH owns onboard computing, command/data paths, logging, and
-              subsystem data interfaces. In practice, the work is broader than a narrow
-              CDH box: I am helping define the early avionics architecture, requirements
-              flowdown, power-interface needs, data paths, sensor coverage, documentation
-              control, hazard controls, and integration logic before the team commits to
-              a specific board or PCB layout.
-            </p>
-            <p>
-              The main impact so far is that the avionics problem has moved from “pick a flight
-              computer” into a traceable engineering package: a working requirements baseline,
-              a document-control protocol, an initial hazard assessment, architecture decision
-              matrices for the flight computer and onboard data logging, and a clearer set of
-              questions for Power Production and Storage, Communications, Structures, Thermal
-              Determination and Control, Propulsion, and recovery-related interfaces.
-            </p>
+            <p>BlueSpear is AIAA at UTA’s student space launch vehicle. The goal is to safely design, build, test and fly a rocket that passes the Kármán line, 100 km above mean sea level, with engineering margins.</p>
+            <p>I’m the Avionics and Command and Data Handling (CDH) Lead. On paper, CDH owns onboard computing, command and data paths, logging and subsystem data interfaces. In practice I’m also helping work out the early avionics architecture, requirements, power needs, sensor coverage, documentation, hazards and integration before we commit to a board or PCB layout.</p>
+            <p>So far we’ve gone from “pick a flight computer” to something you can trace: a requirements baseline, a document control protocol, a first hazard assessment, decision matrices for the flight computer and data logging, and clearer questions for the other subsystems (power, communications, structures, thermal, propulsion and recovery).</p>
           </div>
 
           <aside class="brief-aside">
@@ -196,18 +176,18 @@
           <div class="brief-section-num">§ 02 · Objectives</div>
           <div>
             <h2 class="brief-section-title">Avionics &amp; CDH <em>objectives</em>.</h2>
-            <p class="brief-section-kicker">Near-term subsystem goals tied to reviewable outputs.</p>
+            <p class="brief-section-kicker">What I’m working toward, each with something you can review.</p>
           </div>
         </header>
 
         <div class="brief-two reveal">
           <div class="brief-prose">
             <ul>
-              <li><strong>OBJ-01 · Requirements flowdown.</strong> Maintain an avionics/CDH requirements baseline that is specific enough to drive architecture decisions, but not overfit to components that have not been selected yet.</li>
-              <li><strong>OBJ-02 · Flight-computer architecture.</strong> Use decision matrices to define the control, backup, logging, and telemetry architecture before jumping directly to a single board or vendor.</li>
-              <li><strong>OBJ-03 · Data architecture.</strong> Separate full-resolution engineering data from minimum mission-critical data so post-flight reconstruction does not depend on one device, one bus, or one storage path.</li>
-              <li><strong>OBJ-04 · Cross-subsystem interfaces.</strong> Define what avionics/CDH needs from Power Production and Storage, Communications, Structures, Thermal Determination and Control, Propulsion, and recovery-related functions before hardware layout.</li>
-              <li><strong>OBJ-05 · Safety and verification.</strong> Convert avionics/CDH hazards into controls that can be inspected, tested, demonstrated, or verified before flight.</li>
+              <li><strong>OBJ-01 · Requirements.</strong> Keep avionics/CDH requirements specific enough to drive decisions without being fitted to parts we haven’t picked.</li>
+              <li><strong>OBJ-02 · Flight computer.</strong> Use decision matrices to settle control, backup, logging and telemetry before picking a board or vendor.</li>
+              <li><strong>OBJ-03 · Data.</strong> Keep full-resolution data separate from the minimum mission-critical data, so rebuilding the flight afterward doesn’t depend on one device, bus or storage path.</li>
+              <li><strong>OBJ-04 · Interfaces.</strong> Work out what avionics/CDH needs from the other subsystems before hardware layout.</li>
+              <li><strong>OBJ-05 · Safety and verification.</strong> Turn hazards into controls we can inspect, test or demonstrate before flight.</li>
             </ul>
           </div>
 
@@ -396,10 +376,7 @@
         </header>
 
         <div class="reveal">
-          <p class="brief-prose" style="max-width: 76ch; font-size: 16px; line-height: 1.65; color: var(--fg-soft); margin: 0 0 24px;">
-            These are architecture-level decisions, not final component selections. The purpose was to
-            reduce design risk before committing to schematics, PCB layout, procurement, or flight software.
-          </p>
+          <p class="brief-prose" style="max-width: 76ch; font-size: 16px; line-height: 1.65; color: var(--fg-soft); margin: 0 0 24px;">These are architecture decisions, not final parts. The point was to lower risk before schematics, PCB layout, buying anything or writing flight software.</p>
 
           <div class="table-scroll">
           <table class="trade-table">
@@ -455,7 +432,7 @@
           <div class="brief-section-num">§ 05 · Timeline</div>
           <div>
             <h2 class="brief-section-title">Phases &amp; <em>milestones</em>.</h2>
-            <p class="brief-section-kicker">Progress to date and the next engineering closures.</p>
+            <p class="brief-section-kicker">Where it stands and what’s next.</p>
           </div>
         </header>
 
@@ -463,52 +440,35 @@
           <div class="tl-item done">
             <div class="tl-date">FEB 2026</div>
             <h3 class="tl-title">Avionics/CDH leadership role established</h3>
-            <p class="tl-body">
-              Took ownership of the Command and Data Handling subsystem while also driving the broader
-              avionics architecture discussion: requirements, interfaces, data paths, power needs,
-              sensor coverage, and reviewable outputs for a five-member team.
-            </p>
+            <p class="tl-body">I took on CDH for a five-member team and drive the wider avionics discussion too: requirements, interfaces, data paths, power and sensors.</p>
             <span class="tl-tag">CLOSED</span>
           </div>
 
           <div class="tl-item done">
             <div class="tl-date">APR 2026</div>
             <h3 class="tl-title">Configuration-control foundation drafted</h3>
-            <p class="tl-body">
-              Authored the CDH Document Control Protocol so requirements, interfaces, analyses,
-              test plans, verification records, and change orders follow a consistent numbering and release system.
-            </p>
+            <p class="tl-body">I wrote the CDH Document Control Protocol, so requirements, interfaces, analyses, test plans, verification records and change orders are numbered and released the same way.</p>
             <span class="tl-tag">CLOSED</span>
           </div>
 
           <div class="tl-item done">
             <div class="tl-date">APR 2026</div>
             <h3 class="tl-title">Initial CDH hazard assessment completed</h3>
-            <p class="tl-body">
-              Built a first-pass hazard log covering power faults, ESD, unintended outputs,
-              processor resets, data-bus corruption, vibration-driven connector failures, thermal limits, EMI, and recovery handling.
-            </p>
+            <p class="tl-body">A first hazard log covering power faults, ESD, unintended outputs, processor resets, data bus corruption, connectors shaking loose, thermal limits, EMI and recovery handling.</p>
             <span class="tl-tag">CLOSED</span>
           </div>
 
           <div class="tl-item now">
             <div class="tl-date">MAY 2026</div>
             <h3 class="tl-title">Architecture decision matrices completed</h3>
-            <p class="tl-body">
-              Completed flight-computer and onboard data-logging architecture decisions. The
-              converged baseline is a custom primary avionics/CDH board with independent COTS backup,
-              plus custom full-data logging with independent COTS core-data logging.
-            </p>
+            <p class="tl-body">I finished the flight computer and data logging decisions. We landed on a custom primary avionics/CDH board with an off-the-shelf backup, and custom full-data logging with separate off-the-shelf core-data logging.</p>
             <span class="tl-tag now">CURRENT</span>
           </div>
 
           <div class="tl-item">
             <div class="tl-date">NEXT</div>
             <h3 class="tl-title">Storage, interfaces, and test planning</h3>
-            <p class="tl-body">
-              Close the storage technology trade, define power and data budgets, release interface-control content,
-              and convert the hazard controls into a bench-test and verification plan.
-            </p>
+            <p class="tl-body">Pick the storage technology, set power and data budgets, release the interface control content and turn the hazard controls into a bench test and verification plan.</p>
             <span class="tl-tag">OPEN</span>
           </div>
         </div>
@@ -522,33 +482,22 @@
           <div class="brief-section-num">§ 06 · My Role</div>
           <div>
             <h2 class="brief-section-title">What <em>I actually do</em>.</h2>
-            <p class="brief-section-kicker">Specific responsibilities and engineering impact.</p>
+            <p class="brief-section-kicker">What I do.</p>
           </div>
         </header>
 
         <div class="brief-two reveal">
           <div class="brief-prose">
-            <p>
-              As <strong>Avionics &amp; CDH Lead</strong>, I am responsible for keeping the flight-computer,
-              sensing, logging, timing, safety-state, data-interface, and integration-planning work
-              coherent before the team commits to hardware. The title is broader than CDH because
-              the work crosses into early avionics architecture and systems engineering: requirements
-              first, architecture second, components third, PCB layout only after interfaces and budgets
-              are credible.
-            </p>
+            <p>My job is to keep flight computer, sensing, logging, timing, safety states, data interfaces and integration planning consistent before we commit to hardware. The order is requirements, then architecture, then parts. PCB layout waits until the interfaces and budgets hold up.</p>
             <ul>
-              <li><strong>Requirements discipline.</strong> Maintain avionics/CDH requirements as the basis for trade matrices instead of letting a preferred component define the mission.</li>
-              <li><strong>Architecture decisions.</strong> Lead flight-computer and data-logging trade studies with explicit assumptions, risks, and closure items.</li>
-              <li><strong>Documentation system.</strong> Created the CDH document-control protocol to make requirements, analyses, interface documents, verification records, and change orders traceable.</li>
-              <li><strong>Hazard reduction.</strong> Built the initial avionics/CDH hazard assessment and tied major failure modes to practical controls and verification methods.</li>
-              <li><strong>Cross-team integration.</strong> Define what avionics/CDH needs from Power Production and Storage, Communications, Structures, Thermal Determination and Control, Propulsion, and recovery-related interfaces.</li>
-              <li><strong>Lead-level communication.</strong> Present architecture decisions, open items, and rationale to other subsystem leads, the Chief Engineer, and the Project Manager so CDH decisions are not made in isolation.</li>
+              <li><strong>Requirements.</strong> Trades follow the requirements, so a favorite part doesn’t end up defining the mission.</li>
+              <li><strong>Decisions.</strong> I lead the flight computer and logging trades and write down assumptions, risks and what’s still open.</li>
+              <li><strong>Documentation.</strong> I wrote the protocol that makes our records traceable.</li>
+              <li><strong>Hazards.</strong> I built the first assessment and tied major failure modes to controls and ways to verify them.</li>
+              <li><strong>Integration.</strong> I define what we need from the other subsystems.</li>
+              <li><strong>Communication.</strong> I bring decisions and open items to the other leads, the Chief Engineer and the Project Manager, so CDH isn’t deciding alone.</li>
             </ul>
-            <p>
-              The page is intentionally honest: this is not presented as flown hardware yet.
-              The value is the systems-engineering and avionics architecture work that prevents a premature,
-              fragile design from reaching schematic capture before the interfaces, hazards, and budgets are understood.
-            </p>
+            <p>None of this is flown hardware yet. The work so far is about understanding interfaces, hazards and budgets before anyone draws a schematic.</p>
           </div>
 
           <aside class="brief-aside">
@@ -581,9 +530,7 @@
     <section class="brief-foot">
       <div class="container">
         <div class="brief-foot-grid">
-          <p class="brief-foot-left">
-            End of brief. Questions, corrections, or interview requests — <em>open a channel</em>.
-          </p>
+          <p class="brief-foot-left">That’s the brief. If you have questions or corrections, or want to talk, reach out.</p>
           <div class="brief-foot-actions">
             <a href="index.html#missions" class="brief-action">← Back to Mission Log</a>
             <a href="index.html#contact" class="brief-action primary">Open a Channel →</a>
