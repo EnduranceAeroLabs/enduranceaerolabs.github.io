@@ -127,30 +127,15 @@
           <div class="brief-section-num">§ 01 · Overview</div>
           <div>
             <h2 class="brief-section-title">Mission <em>summary</em>.</h2>
-            <p class="brief-section-kicker">A hardened private infrastructure node built from a donated mini PC.</p>
+            <p class="brief-section-kicker">I turned a donated mini PC into a locked-down private server.</p>
           </div>
         </header>
 
         <div class="brief-two reveal">
           <div class="brief-prose">
-            <p>
-              <strong>eal-core01</strong> is the first self-hosted infrastructure node for Endurance AeroLab — a private cloud for engineering files, coursework, and project documentation,
-              reachable from my Windows PC, iPhone, and iPad without ever touching the public internet.
-            </p>
-            <p>
-              It started as a free, retired <strong>HP EliteDesk 800 G3 Mini</strong>. The interesting
-              part of the project was not "stand up a file server" — it was doing it under real
-              constraints: a tight budget, a single internal drive bay, and a hard rule that the
-              machine must never be exposed to the open internet or to untrusted Wi-Fi and LAN clients.
-            </p>
-            <p>
-              The v1 architecture answers those constraints directly: an internal SSD for live storage,
-              a Dockerized Nextcloud stack for daily file access, <strong>Tailscale</strong> for a
-              private encrypted network, <strong>Tailscale Serve</strong> for HTTPS, and a
-              <strong>deny-by-default firewall</strong> with the application backend bound to localhost.
-              The deliverable is a documented build — storage layout, access-control model, firewall
-              policy, containerization, and a staged backup plan — not just a box that happens to serve files.
-            </p>
+            <p>eal-core01 is Endurance AeroLab’s first self-hosted server: a private cloud for engineering files, coursework and project documents. I reach it from my Windows PC, iPhone and iPad, and it never touches the public internet.</p>
+            <p>It started as a free, retired HP EliteDesk 800 G3 Mini. Standing up a file server wasn’t the hard part. Doing it on a tight budget with one internal drive bay was, along with one hard rule: it’s never exposed to the open internet or to untrusted Wi-Fi and LAN devices.</p>
+            <p>Version 1 uses an internal SSD for live storage, Nextcloud running in Docker, Tailscale for a private encrypted network with HTTPS, and a firewall that denies by default with the app bound to localhost. I documented the storage layout, access rules, firewall and containers, and planned the backup in stages.</p>
           </div>
 
           <aside class="brief-aside">
@@ -187,7 +172,7 @@
           <div class="brief-section-num">§ 02 · Requirements</div>
           <div>
             <h2 class="brief-section-title">Constraints &amp; <em>requirements</em>.</h2>
-            <p class="brief-section-kicker">Real-world constraints drove the architecture more than raw specs.</p>
+            <p class="brief-section-kicker">The constraints shaped the design more than the specs did.</p>
           </div>
         </header>
 
@@ -390,15 +375,12 @@
           <div class="brief-section-num">§ 04 · Trade Results</div>
           <div>
             <h2 class="brief-section-title">Decision <em>package</em>.</h2>
-            <p class="brief-section-kicker">Each decision scored against cost, failure modes, access risk, and backup needs.</p>
+            <p class="brief-section-kicker">I weighed each choice on cost, failure modes, access risk and backup needs.</p>
           </div>
         </header>
 
         <div class="reveal">
-          <p class="brief-prose" style="max-width: 76ch; font-size: 16px; line-height: 1.65; color: var(--fg-soft); margin: 0 0 24px;">
-            The guiding tradeoff was a reliable, recoverable v1 over an expensive multi-drive NAS. Every row
-            below is a decision I can defend, with the open item that still has to close before I'd call it done.
-          </p>
+          <p class="brief-prose" style="max-width: 76ch; font-size: 16px; line-height: 1.65; color: var(--fg-soft); margin: 0 0 24px;">I picked a reliable setup I can recover over an expensive multi-drive NAS. I can defend each row below, and each shows what’s still open.</p>
 
           <div class="table-scroll">
           <table class="trade-table">
@@ -446,9 +428,7 @@
           </div>
           <span class="table-scroll-hint">Swipe to view full matrix</span>
 
-          <p style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-mute); margin-top: 20px; font-weight: 500;">
-            These are architecture-level decisions, not vendor lock-ins. The goal was to reduce risk before committing to a build.
-          </p>
+          <p style="font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-mute); margin-top: 20px; font-weight: 500;">These are design decisions, not ties to one vendor. I wanted to lower risk before building.</p>
         </div>
       </div>
     </section>
@@ -460,18 +440,13 @@
           <div class="brief-section-num">§ 05 · Security Model</div>
           <div>
             <h2 class="brief-section-title">Access <em>control</em>.</h2>
-            <p class="brief-section-kicker">What's intentionally open, what's intentionally closed, what's still hardening.</p>
+            <p class="brief-section-kicker">What’s open, what’s closed and what I’m still hardening.</p>
           </div>
         </header>
 
         <div class="brief-two reveal">
           <div class="brief-prose">
-            <p>
-              The security boundary is a <strong>private overlay network</strong>, not a public firewall ruleset.
-              Nextcloud is reachable only by devices authorized in the Tailnet. The browser-facing service is
-              HTTPS via Tailscale Serve; the Docker backend listens only on <code>127.0.0.1:8080</code>. Defense
-              comes from <em>not being reachable</em> in the first place, with the firewall as a second layer.
-            </p>
+            <p>Security comes from a private overlay network. Only devices I’ve authorized can reach Nextcloud, over HTTPS through Tailscale Serve, and the Docker backend listens only on 127.0.0.1:8080. It isn’t reachable in the first place, and the firewall is the second layer.</p>
             <ul>
               <li><strong>No public port forwarding.</strong> The router has no inbound rules for this service.</li>
               <li><strong>No Tailscale Funnel.</strong> Deliberately avoided — Funnel would publish the service to the open internet.</li>
@@ -515,24 +490,14 @@
           <div class="brief-section-num">§ 06 · Storage</div>
           <div>
             <h2 class="brief-section-title">Live data &amp; <em>backup plan</em>.</h2>
-            <p class="brief-section-kicker">Why live storage and backup storage are deliberately separate roles.</p>
+            <p class="brief-section-kicker">Why live storage and backup are kept apart.</p>
           </div>
         </header>
 
         <div class="brief-two reveal">
           <div class="brief-prose">
-            <p>
-              The 2&nbsp;TB SSD is the live device, partitioned deliberately: a root partition for the OS,
-              Docker, applications, and logs, and a separate <code>/srv</code> partition for served data so
-              user uploads can never fill the OS partition. Active files live under
-              <code>/srv/nextcloud-data</code>.
-            </p>
-            <p>
-              The 4&nbsp;TB external HDD is reserved strictly for backup and restore validation. I'm
-              intentionally <em>not</em> using it as extra live capacity — <strong>live storage without backup
-              just builds a bigger single point of failure.</strong> The closure gate for this project is a
-              working, tested restore, not just a working server.
-            </p>
+            <p>The 2 TB SSD is the live drive. The OS, Docker, apps and logs are on the root partition, and served data sits on a separate /srv partition so uploads can’t fill up the OS. Files live under /srv/nextcloud-data.</p>
+            <p>The 4 TB external drive is only for backup and restore testing. Using it as extra space would just make a bigger single point of failure. This project isn’t closed until a restore works.</p>
             <ul>
               <li><strong>Live:</strong> internal SSD, <code>/srv/nextcloud-data</code></li>
               <li><strong>App / config:</strong> <code>/opt/eal/nextcloud</code></li>
@@ -571,7 +536,7 @@
           <div class="brief-section-num">§ 07 · Verification</div>
           <div>
             <h2 class="brief-section-title">Build &amp; <em>test log</em>.</h2>
-            <p class="brief-section-kicker">What was verified before treating the node as real storage.</p>
+            <p class="brief-section-kicker">What I checked before trusting it with files.</p>
           </div>
         </header>
 
@@ -630,10 +595,7 @@
           <div class="tl-item now">
             <div class="tl-date">NEXT</div>
             <h3 class="tl-title">Backup &amp; restore verification</h3>
-            <p class="tl-body">
-              Mount the 4&nbsp;TB drive, write a backup procedure, run the first backup, and prove a restore.
-              Until a restore is demonstrated, the node is "working," not "trustworthy."
-            </p>
+            <p class="tl-body">Mount the 4 TB drive, write the backup procedure, run the first backup and prove I can restore it. Until then it’s working, not trustworthy.</p>
             <span class="tl-tag now">OPEN</span>
           </div>
         </div>
@@ -647,30 +609,21 @@
           <div class="brief-section-num">§ 08 · My Role</div>
           <div>
             <h2 class="brief-section-title">What <em>I actually did</em>.</h2>
-            <p class="brief-section-kicker">End-to-end ownership, framed as transferable engineering skill.</p>
+            <p class="brief-section-kicker">What I did and what carries over.</p>
           </div>
         </header>
 
         <div class="brief-two reveal">
           <div class="brief-prose">
-            <p>
-              I owned this node end-to-end: hardware selection under budget, OS install and partitioning,
-              container deployment, Tailnet-only HTTPS, firewall hardening, client onboarding, and the backup
-              architecture. More importantly, I treated a hobby-sounding task like an engineering project —
-              requirements first, decisions documented, behavior verified.
-            </p>
+            <p>I did all of it: picking hardware on a budget, installing and partitioning, containers, HTTPS, firewall, client setup and the backup design. I ran it like an engineering project, with requirements first, decisions written down and behavior checked.</p>
             <ul>
-              <li><strong>Systems engineering.</strong> Turned a vague "private cloud" idea into requirements, constraints, tradeoffs, and a staged architecture with explicit closure gates.</li>
+              <li><strong>Systems engineering.</strong> Turned a vague private cloud idea into requirements, constraints, tradeoffs and stages.</li>
               <li><strong>Linux administration.</strong> Ubuntu Server, SSH, UFW, partitioning, permissions, and service directory layout.</li>
               <li><strong>Containerization.</strong> Nextcloud with MariaDB, Redis, and cron via Docker Compose.</li>
               <li><strong>Network security.</strong> Overlay-only access, no port forwarding, no Funnel, localhost-bound backend, reverse-proxy correctness.</li>
-              <li><strong>Operational discipline.</strong> Live/backup separation and a verification-before-trust posture — including the open restore gate I refuse to skip.</li>
+              <li><strong>Discipline.</strong> Live and backup stay separate, and the restore test is still open.</li>
             </ul>
-            <p>
-              The honest framing: this is operational v1, not a finished product. Its value is that it's a
-              <strong>documented, defensible build</strong> — the same systems-engineering habits I apply to
-              avionics work, demonstrated on infrastructure I run every day.
-            </p>
+            <p>This is a working version 1, not a finished product. It shows the same habits I use on avionics, on something I run every day.</p>
           </div>
 
           <aside class="brief-aside">
@@ -705,9 +658,7 @@
     <section class="brief-foot">
       <div class="container">
         <div class="brief-foot-grid">
-          <p class="brief-foot-left">
-            End of brief. This node is operational v1 — <em>backup and restore verification is the next closure gate</em>.
-          </p>
+          <p class="brief-foot-left">That’s the brief. Version 1 is running, and backup and restore testing is next.</p>
           <div class="brief-foot-actions">
             <a href="index.html#missions" class="brief-action">← Back to Mission Log</a>
             <a href="index.html#contact" class="brief-action primary">Open a Channel →</a>
