@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Christian Ibarra — Endurance Aero Labs</title>
+  <title>Christian Ibarra — Endurance AeroLab</title>
   <meta name="description" content="Christian Ibarra — Aerospace Engineering student at UT Arlington focused on avionics, CDH, flight systems, and spacecraft dynamics." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -941,15 +941,226 @@
       .contact-channel .ch-arrow { display: none; }
     }
   </style>
-</head>
+<style>
+  body {
+    --fg-mute: #acaba7;
+    font-family: var(--sans), Arial;
+  }
+  .hero {
+    background: radial-gradient(ellipse at 77% 43%, #192b40aa, transparent 55%);
+    overflow: hidden;
+    padding: 110px 0 64px;
+  }
+  .hero .container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+  }
+  .hero-grid {
+    gap: 0;
+    width: 56%;
+  }
+  .hero-eyebrow {
+    letter-spacing: 0.13em;
+    margin-bottom: 24px;
+  }
+  .hero-sub {
+    margin: 28px 0 0;
+    max-width: 540px;
+    font-size: clamp(16px, 1.35vw, 19px);
+  }
+  .hero-title {
+    font-size: clamp(64px, 10vw, 142px);
+  }
+  #sky {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .moon {
+    position: relative;
+    display: block;
+    width: 43%;
+    aspect-ratio: 1;
+    transition: transform 0.4s;
+  }
+  .moon:hover {
+    transform: scale(1.04);
+  }
+  .moon svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    overflow: visible;
+  }
+  #luna {
+    position: absolute;
+    width: 57%;
+    left: 21.5%;
+    top: 21.5%;
+    border-radius: 50%;
+    box-shadow: 10px -8px 64px #86bae526;
+  }
+  .moon span {
+    position: absolute;
+    bottom: 6%;
+    right: 12%;
+    font: 12px var(--mono);
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .actions {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .actions a,
+  #toggle {
+    font: 12px var(--mono);
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .actions a:first-child {
+    background: var(--accent);
+    color: #11151e;
+    padding: 14px 19px;
+    border-radius: 4px;
+  }
+  #toggle {
+    background: none;
+    border: 0;
+    color: var(--fg-soft);
+    padding: 12px;
+  }
+
+  .hero .container {
+    flex-wrap: wrap;
+  }
+  .hero-meta {
+    width: 100%;
+    margin-top: 30px;
+  }
+  .hero .hero-mark {
+    right: 6%;
+    top: 0;
+    width: 70px;
+    height: 70px;
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative;
+    z-index: 1;
+  }
+  .hero {
+    padding-bottom: 94px;
+  }
+  .hud {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    gap: 12px;
+    align-items: center;
+    bottom: 10px;
+    left: 12px;
+    background: #0b0e14ec;
+    padding: 10px;
+    max-width: calc(100% - 24px);
+  }
+  .hud-head,
+  .hud-row {
+    margin: 0;
+    gap: 7px;
+    padding: 0;
+    border: 0;
+  }
+  .hud-bar {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .mission {
+    scroll-margin-top: 95px;
+  }
+  .mission details {
+    margin-top: 16px;
+    color: var(--fg-soft);
+  }
+  .mission summary {
+    cursor: pointer;
+    color: var(--accent);
+    font: 12px var(--mono);
+    padding: 10px 0;
+  }
+  @media (max-width: 800px) {
+    .hero .container {
+      flex-direction: column;
+      align-items: start;
+    }
+    .hero-grid {
+      width: 100%;
+    }
+    .hero-title {
+      font-size: 17vw;
+    }
+    .hero-eyebrow {
+      font-size: 10px;
+    }
+    .hero {
+      padding: 108px 0 95px !important;
+    }
+    .moon {
+      width: min(83%, 340px);
+      align-self: center;
+    }
+    .moon span {
+      bottom: 0;
+      right: 2%;
+    }
+    .hud {
+      display: grid;
+      grid-template-columns: auto auto auto;
+      gap: 6px;
+    }
+    .hud-head {
+      display: none;
+    }
+    .hud-label,
+    .hud-value {
+      font-size: 9px;
+      letter-spacing: 0;
+    }
+    .hud-row {
+      gap: 2px;
+    }
+    .hud-row:nth-child(4) {
+      justify-content: end;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .moon {
+      transition: none;
+    }
+  }
+</style>
+<style>.hero-role{font:italic clamp(24px,2.6vw,36px)/1.2 var(--serif);margin:18px 0 0}.hero .hero-title{font-size:clamp(60px,8vw,112px)}.hero .hero-sub{margin-top:14px}.actions{flex-wrap:wrap}.actions a.ghost{background:none;color:inherit;border:1px solid #eda66688}
+.result{display:flex;gap:20px;align-items:center;margin:22px 0;flex-wrap:wrap}.result b{font:64px var(--serif);color:var(--accent)}.result span{flex:1;min-width:220px}
+.chain{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0 6px}.chain li{flex:1 1 130px;border-top:2px solid var(--accent);padding:8px 4px;font-size:13px}figure{margin:0}figcaption{font-size:12px;opacity:.7}
+details.cs{border-top:1px solid #ffffff1c;padding:12px 0;margin-top:8px}details.cs summary{cursor:pointer;color:var(--accent)}details.cs ul{padding-left:18px}.eq{font:italic 20px/1.8 var(--serif);overflow-x:auto}
+@media(max-width:800px){.hero .container{flex-direction:column}.hero .hero-grid{width:100%}.hero .moon{width:min(80%,360px)}}@media(max-width:1300px){.nav-status{display:none}}</style></head>
 <body>
 
   <!-- ========================== NAV ========================== -->
   <nav class="nav">
     <div class="nav-inner">
-      <a href="#top" class="brand" aria-label="Endurance Aero Labs">
+      <a href="#top" class="brand" aria-label="Endurance AeroLab">
         <span class="brand-mark"><span></span></span>
-        Endurance&nbsp;Aero&nbsp;Labs
+        Endurance&nbsp;AeroLab
       </a>
       <div class="nav-links">
         <a href="about.html">Operator</a>
@@ -960,11 +1171,12 @@
         </div>
         <a href="#education">Training</a>
         <a href="#contact">Contact</a>
+        <a href="assets/resume/Ibarra_Christian_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
         <a href="Flight Deck Presentation.html" target="_blank" rel="noopener">Presentation</a>
       </div>
       <div class="nav-status">
         <span class="status-dot"></span>
-        Available · Summer&nbsp;2026
+        Graduating · May 2027
       </div>
     </div>
   </nav>
@@ -1010,41 +1222,40 @@
         </div>
 
         <div class="hero-grid reveal">
-          <div class="hero-eyebrow">M-2026 / OPERATOR FILE / CIB</div>
-          <h1 class="hero-title">
-            Christian<br>
-            <em>Ibarra</em>
-          </h1>
-          <p class="hero-sub">
-            <strong>Aerospace engineering student</strong> at UT&nbsp;Arlington focused on
-            <strong>avionics, command &amp; data handling, and spacecraft dynamics.</strong>
-            Building flight-ready systems through student-led missions, undergraduate
-            research, and personal projects.
-          </p>
+  <h1 class="hero-title">
+    Christian<br />
+    <em>Ibarra</em>
+  </h1>
+  <p class="hero-role">Spacecraft Guidance, Navigation &amp; Control</p><p class="hero-sub">I want to work on spacecraft GNC. So far I’ve modeled how one spacecraft moves as seen from another, rebuilt Apollo 11’s lunar burns in MATLAB, and built a platform that balances a ball. I graduate in <strong>May 2027</strong>.</p>
+  <div class="actions">
+    <a href="#missions">Explore GNC projects</a><a class="ghost" href="assets/resume/Ibarra_Christian_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="ghost" href="#contact">Contact</a><button id="toggle" aria-pressed="true">Stars on</button>
+  </div>
+</div>
+<a
+  class="moon"
+  href="#p0"
+  aria-label="Explore the Apollo 11 trajectory reconstruction"
+  ><canvas width="720" height="720" id="luna"></canvas
+  ><svg viewBox="0 0 400 400">
+    <g transform="rotate(-32 200 200)" fill="none" stroke="#eda666">
+      <ellipse
+        cx="200"
+        cy="200"
+        rx="198"
+        ry="95"
+        stroke-dasharray="2 5"
+        opacity=".8"
+      />
+      <circle cx="398" cy="200" r="4" fill="#ffcd91" />
+      <circle cx="398" cy="200" r="10" opacity=".6" />
+    </g></svg
+  ><span>01 &nbsp; / &nbsp; Apollo 11 ↗</span></a
+>
 
-          <dl class="hero-meta">
-            <div class="hero-meta-item">
-              <span class="hero-meta-label">Position</span>
-              <span class="hero-meta-value">Avionics &amp; CDH Lead</span>
-            </div>
-            <div class="hero-meta-item">
-              <span class="hero-meta-label">Affiliation</span>
-              <span class="hero-meta-value">AIAA · UTA</span>
-            </div>
-            <div class="hero-meta-item">
-              <span class="hero-meta-label">Grad. Window</span>
-              <span class="hero-meta-value">MAY · 2027</span>
-            </div>
-            <div class="hero-meta-item">
-              <span class="hero-meta-label">Coordinates</span>
-              <span class="hero-meta-value">32.74° N / 97.11° W</span>
-            </div>
-          </dl>
-        </div>
       </div>
+      <canvas id="sky" aria-hidden="true"></canvas>
     </section>
-
-    <!-- ========================== DIVIDER 01: PERSONNEL ========================== -->
+<!-- ========================== DIVIDER 01: PERSONNEL ========================== -->
     <div class="divider" aria-hidden="true">
       <div class="divider-inner">
         <div class="divider-line"></div>
@@ -1084,38 +1295,17 @@
         <header class="section-head reveal">
           <div class="section-num">§ 01 · Operator</div>
           <div>
-            <h2 class="section-title">Built for <em>flight hardware</em>, written like a brief.</h2>
-            <p class="section-kicker">Background, focus areas, and current operating envelope.</p>
+            <h2 class="section-title">Start with the physics. <em>Then check it.</em></h2>
+            <p class="section-kicker">What I want to do and how I work.</p>
           </div>
         </header>
 
         <div class="about-grid reveal">
           <div class="about-body">
-            <p class="lede">
-              I'm an aerospace engineering student with a deliberate bias toward
-              <span class="acc">avionics and flight systems</span> — the boxes that have to work the moment
-              power goes on.
-            </p>
-            <p>
-              I'm currently the <strong>Avionics &amp; Command and Data Handling (CDH) Lead</strong>
-              for Project BlueSpear, AIAA at UTA's student space launch vehicle targeting flight
-              beyond the Kármán line. My work extends beyond subsystem management into early-phase
-              avionics architecture, requirements flowdown, flight-computer and data-logging trade
-              studies, interface planning, documentation control, and hazard/risk assessment for
-              integration and test.
-            </p>
-            <p>
-              Before BlueSpear, I led the communications side of a CubeSat feasibility study,
-              fabricated graphene-reinforced polymer composites in a nanoscience lab while
-              running an in-house RF attenuation experiment, built a Level&nbsp;1 high-power
-              rocket on my own, and modeled 6-DOF spacecraft dynamics in MATLAB and Simulink
-              for coursework.
-            </p>
-            <p>
-              I'm looking for a <strong>Summer&nbsp;2026 internship</strong> where I can keep moving toward
-              real flight hardware — avionics, GNC, integration &amp; test, or systems
-              engineering on launch vehicles, spacecraft, or in-space systems.
-            </p>
+            <p class="lede">Space exploration is my dream. The part I want to work on is guidance, navigation and control, especially rendezvous, proximity operations and docking.</p>
+            <p>I care about first principles, knowing what a model assumes, building hardware, and checking whether the model agrees with it. My strongest work so far is in dynamics, simulation, feedback control and verification planning. Guidance and navigation are where I want to grow.</p>
+            <p>I also lead avionics for BlueSpear, a student rocket. Before that I worked on CubeSat communications, made and tested composites in a lab, and built a Level 1 rocket.</p>
+            <p>I’m looking for a full-time GNC job starting May 2027. I like aircraft and autonomous systems too.</p>
           </div>
 
           <aside class="about-aside">
@@ -1126,7 +1316,7 @@
               </div>
               <div class="about-fact">
                 <dt>Focus</dt>
-                <dd>Avionics · CDH · GNC · Spacecraft Dynamics · Integration &amp; Test</dd>
+                <dd>GNC · Spacecraft dynamics · Avionics</dd>
               </div>
               <div class="about-fact">
                 <dt>Languages</dt>
@@ -1134,7 +1324,7 @@
               </div>
               <div class="about-fact">
                 <dt>Citizenship</dt>
-                <dd>U.S. Citizen — <span class="hi">ITAR / export-control eligible</span></dd>
+                <dd>U.S. Citizen</dd>
               </div>
               <div class="about-fact">
                 <dt>Based</dt>
@@ -1142,7 +1332,7 @@
               </div>
               <div class="about-fact">
                 <dt>Open To</dt>
-                <dd><span class="hi">Summer 2026 internships</span><br>Avionics · GNC · Systems · I&amp;T</dd>
+                <dd><span class="hi">Full-time · May 2027</span><br>GNC first · avionics · systems</dd>
               </div>
             </dl>
           </aside>
@@ -1188,8 +1378,8 @@
         <header class="section-head reveal">
           <div class="section-num">§ 02 · Capabilities</div>
           <div>
-            <h2 class="section-title">Toolchain &amp; <em>working envelope</em>.</h2>
-            <p class="section-kicker">Software, hardware, and technical proficiency by category.</p>
+            <h2 class="section-title">What I <em>work with</em>.</h2>
+            <p class="section-kicker">MATLAB is my stronger numerical tool. I’m still building up my Python.</p>
           </div>
         </header>
 
@@ -1283,54 +1473,24 @@
         <header class="section-head reveal">
           <div class="section-num">§ 03 · Missions</div>
           <div>
-            <h2 class="section-title">Active &amp; <em>archived missions</em>.</h2>
-            <p class="section-kicker">Selected projects, research, and coursework — most recent first.</p>
+            <h2 class="section-title">What I’ve <em>worked on</em>.</h2>
+            <p class="section-kicker">Spacecraft work comes first.</p>
           </div>
         </header>
 
         <div class="missions">
-
-          <!-- MISSION · EAL-CORE01 -->
-          <article class="mission reveal">
-            <div class="mission-meta">
-              <span class="mission-id">M-007 · EAL-CORE01</span>
-              <span class="mission-status active"><span class="dot"></span>Operational v1</span>
-              <span class="mission-dates">MAY 2026 — PRESENT</span>
-            </div>
-            <div class="mission-body">
-              <div class="mission-role">Designer / Operator · Personal Infrastructure</div>
-              <h3 class="mission-title"><em>eal-core01</em> Infrastructure Node</h3>
-              <p class="mission-summary">
-                A hardened self-hosted infrastructure node built from a donated mini PC: a private
-                cloud for engineering files reachable from any of my devices, with zero public
-                internet exposure. Treated like an engineering build — requirements first, decisions
-                documented, behavior verified.
-              </p>
-              <ul class="mission-points">
-                <li>Designed a Tailnet-only access model with a deny-by-default firewall and a Docker backend bound to localhost — defense by not being reachable, not just by rules.</li>
-                <li>Deployed a Dockerized Nextcloud stack (MariaDB, Redis, cron) on Ubuntu Server with a deliberate live/backup storage split enforced at install time.</li>
-                <li>Verified the access boundary holds — confirmed off-Tailnet devices time out — and staged a backup-and-restore gate before calling the node trustworthy.</li>
-              </ul>
-            </div>
-            <aside class="mission-aside">
-              <div class="mission-aside-block">
-                <span class="mission-aside-label">Scope</span>
-                <div class="mission-tags">
-                  <span>Linux</span>
-                  <span>Docker</span>
-                  <span>Network Security</span>
-                  <span>Tailscale</span>
-                  <span>Systems Engineering</span>
-                  <span>Storage Architecture</span>
-                </div>
-              </div>
-              <a href="eal-core01.html" class="mission-link">
-                Mission Brief <span class="arrow"></span>
-              </a>
-            </aside>
-          </article>
-
-          <!-- MISSION · BLUESPEAR -->
+<article class="mission reveal" id="rendezvous"><div class="mission-meta"><span class="mission-id">M-002 · MAE 3307</span><span class="mission-status complete"><span class="dot"></span>Complete</span><span class="mission-dates">2025</span></div>
+<div class="mission-body"><div class="mission-role">Spacecraft dynamics · coursework</div><h3 class="mission-title">Target–chaser <em>rendezvous</em></h3><p class="mission-summary">If you’re sitting on the target, what does the chaser appear to do? I modeled that in MATLAB/Simulink with two-body propagation and the Clohessy–Wiltshire equations, then plotted the radial, transverse and normal motion.</p><details class="cs"><summary>The linear model and its limits</summary><p class="eq">ẍ − 2nẏ − 3n²x = 0<br>ÿ + 2nẋ = 0<br>z̈ + n²z = 0</p><p>x points radially out, y along-track and z normal to the orbit. The frame turns with the target at mean motion n. This only holds for a circular target orbit, two-body gravity and a chaser that stays close.</p></details><details class="cs"><summary>Separate study: BalsaSat 6-DOF</summary><p>This was a different model. I simulated 24 hours of a satellite’s orbit and attitude together, using quaternions, EGM2008 gravity and gravity-gradient torque.</p></details></div><aside class="mission-aside"><div class="mission-tags"><span>MATLAB</span><span>Simulink</span><span>RPOD fundamentals</span></div></aside></article>
+<article class="mission reveal" id="p0"><div class="mission-meta"><span class="mission-id">M-008 · MAE 3305</span><span class="mission-status complete"><span class="dot"></span>Complete</span><span class="mission-dates">SEP — DEC 2026</span></div>
+<div class="mission-body"><div class="mission-role">Trajectory reconstruction · case study</div><h3 class="mission-title">Apollo 11 <em>lunar maneuvers</em></h3><p class="mission-summary">How close can I get to Apollo 11’s three big lunar burns with my own numerical model? I built it in MATLAB (3-DOF), from after translunar injection to leaving the Moon. The propulsion model is Jacob Ruiz Perez’s, and I adapted it to fit what I needed.</p><div class="result"><b>&lt;0.7%</b><span>difference from the historical ideal Δv on <em>each</em> of the three burns. That’s Δv only. It doesn’t mean the whole trajectory is that close.</span></div>
+<figure><ol class="chain"><li>Initial state from a Boeing separation checkpoint</li><li>Coast with JPL Horizons Moon and Sun ephemerides</li><li>Lunar orbit insertion</li><li>Circularization</li><li>Trans-Earth injection</li><li>Departure check</li></ol><figcaption>Method sequence. Not a trajectory plot.</figcaption></figure><details class="cs"><summary>Model</summary><p>The engine burns take time and the spacecraft gets lighter as it goes. I used historical average mass flow and nominal specific impulse. Ideal Δv is</p><p class="eq">Δv = I<sub>sp</sub> g₀ ln(m₀ / m<sub>f</sub>)</p><p>For the burn home I used the historical TEI-30 N81 command and held that direction from ignition.</p></details><details class="cs"><summary>What this doesn’t prove</summary><ul><li>I used one checkpoint to build the starting state, so matching it proves nothing.</li><li>I never resolved the early separation impulses, and mass changes between burns are lumped together.</li><li>I set the cutoff mass, so matching it isn’t a prediction.</li><li>The Moon is a point mass and the historical frames are approximate.</li><li>My burn directions for LOI and circularization are still provisional.</li><li>Orbit phase and altitude still don’t fully match.</li><li>I checked that it leaves the Moon. I haven’t shown it gets back to Earth.</li></ul></details><details class="cs"><summary>Sources and credit</summary><p>Apollo/Saturn V Postflight Trajectory AS-506 (D5-15560-6), Apollo 11 Mission Report (MSC-00171), Apollo Flight Journal maneuver PADs, JPL Horizons.</p></details></div><aside class="mission-aside"><div class="mission-tags"><span>MATLAB</span><span>Astrodynamics</span><span>3-DOF</span></div></aside></article>
+<article class="mission reveal" id="p2"><div class="mission-meta"><span class="mission-id">M-009 · MAE 3185</span><span class="mission-status complete"><span class="dot"></span>Complete</span><span class="mission-dates">OCT — DEC 2026</span></div>
+<div class="mission-body"><div class="mission-role">Feedback control · course team</div><h3 class="mission-title">Two-axis <em>ball balancer</em></h3><p class="mission-summary">This was a team course project. My part was the frame, gimbal and mounts, the 3D printing, and writing and tuning the controller.</p><figure><ol class="chain loop"><li>Setpoint</li><li>Controller (Pico H)</li><li>Two servos tilt plate</li><li>Ball moves</li><li>Touchscreen measures position ↺</li></ol><figcaption>Measured position returns to the controller.</figcaption></figure><details class="cs"><summary>Implementation</summary><p>A PID loop with filtering, command limits and conditional integration. I tuned it by testing. To calibrate center I take 40 readings per axis and drop the five highest and five lowest.</p></details></div><aside class="mission-aside"><div class="mission-tags"><span>PID</span><span>I²C</span><span>PWM</span><span>FDM</span></div></aside></article>
+<article class="mission reveal" id="uas"><div class="mission-meta"><span class="mission-id">M-010</span><span class="mission-status active"><span class="dot"></span>Active</span><span class="mission-dates">OCT 2026 — NOW</span></div>
+<div class="mission-body"><div class="mission-role">Endurance AeroLab · independent, pre-SRR</div><h3 class="mission-title">Aerial mapping UAS <em>requirements</em></h3><p class="mission-summary">My own project: a survey aircraft for rural land that a pilot can always take back. I’m still writing requirements. Nothing has flown, and the tests are planned, not run.</p></div><aside class="mission-aside"><div class="mission-tags"><span>Requirements</span><span>Verification planning</span></div></aside></article>
+<article class="mission reveal" id="colt"><div class="mission-meta"><span class="mission-id">M-011 · VFS 44th</span><span class="mission-status active"><span class="dot"></span>Active</span><span class="mission-dates">AUG 2026 — NOW</span></div>
+<div class="mission-body"><div class="mission-role">Performance Lead · student team</div><h3 class="mission-title">COLT <em>rotorcraft design</em></h3><p class="mission-summary">I’m Performance Lead on UTA’s Blue Team. I turn the competition RFP into needs and offshore mission profiles, and check performance, like what happens if an engine quits on takeoff (using MAVERICK).</p></div><aside class="mission-aside"><div class="mission-tags"><span>Performance</span><span>ConOps</span></div></aside></article>
+<!-- MISSION · BLUESPEAR -->
           <article class="mission reveal">
             <div class="mission-meta">
               <span class="mission-id">M-006 · BLUESPEAR</span>
@@ -1340,17 +1500,11 @@
             <div class="mission-body">
               <div class="mission-role">Avionics &amp; CDH Lead · AIAA at UTA</div>
               <h3 class="mission-title">Project <em>BlueSpear</em></h3>
-              <p class="mission-summary">
-                Student space launch vehicle targeting flight beyond the Kármán line. I lead the
-                avionics and Command and Data Handling effort, turning mission intent into a
-                traceable flight-systems architecture: flight-computer selection logic, onboard
-                data logging, sensor interfaces, power-interface needs, communications handoff,
-                documentation control, and early verification planning.
-              </p>
+              <p class="mission-summary">A student rocket aiming past the Kármán line. I lead avionics and data handling: deciding what the flight computer and logging need to do, how things connect, and how we’ll check them.</p>
               <ul class="mission-points">
-                <li>Built the CDH documentation framework, including document numbering, revision control, release workflow, and Engineering Change Order logic for subsystem records.</li>
-                <li>Developed early avionics architecture decision work for the flight computer and onboard data-logging system, separating primary control, independent backup, full-data logging, and core telemetry needs.</li>
-                <li>Produced early hazard and risk assessment work covering power faults, wiring/interface failures, data loss, sensor failure, and controls needed for safer integration, test, launch, recovery, and post-flight handling.</li>
+                <li>I set up how we number, revise and release our documents.</li>
+                <li>I compared options for the flight computer and logging, keeping primary control, backup, full logging and core telemetry as separate needs.</li>
+                <li>I wrote early hazard assessments for power faults, wiring, data loss and sensor failures.</li>
               </ul>
             </div>
             <aside class="mission-aside">
@@ -1371,9 +1525,42 @@
               </a>
             </aside>
           </article>
-
-          <!-- MISSION · CUBESAT -->
+<!-- MISSION · EAL-CORE01 -->
           <article class="mission reveal">
+            <div class="mission-meta">
+              <span class="mission-id">M-007 · EAL-CORE01</span>
+              <span class="mission-status active"><span class="dot"></span>Operational v1</span>
+              <span class="mission-dates">MAY 2026 — PRESENT</span>
+            </div>
+            <div class="mission-body">
+              <div class="mission-role">Designer / Operator · Personal Infrastructure</div>
+              <h3 class="mission-title"><em>eal-core01</em> Infrastructure Node</h3>
+              <p class="mission-summary">I turned a donated mini PC into a private cloud for my engineering files. I wrote the requirements first, then checked that it did what they said.</p>
+              <ul class="mission-points">
+                <li>Only devices on my private network can reach it, and everything else is denied by default.</li>
+                <li>It runs Nextcloud in Docker on Ubuntu Server, with live data and backups stored separately.</li>
+                <li>I confirmed that outside devices time out, and required a backup-and-restore test before trusting it.</li>
+              </ul>
+            </div>
+            <aside class="mission-aside">
+              <div class="mission-aside-block">
+                <span class="mission-aside-label">Scope</span>
+                <div class="mission-tags">
+                  <span>Linux</span>
+                  <span>Docker</span>
+                  <span>Network Security</span>
+                  <span>Tailscale</span>
+                  <span>Systems Engineering</span>
+                  <span>Storage Architecture</span>
+                </div>
+              </div>
+              <a href="eal-core01.html" class="mission-link">
+                Mission Brief <span class="arrow"></span>
+              </a>
+            </aside>
+          </article>
+<!-- MISSION · CUBESAT -->
+          <article id="cubesat" class="mission reveal"">
             <div class="mission-meta">
               <span class="mission-id">M-005 · CUBESAT-FS</span>
               <span class="mission-status complete"><span class="dot"></span>Complete</span>
@@ -1382,15 +1569,11 @@
             <div class="mission-body">
               <div class="mission-role">Communications Team · AIAA Project</div>
               <h3 class="mission-title">CubeSat <em>Feasibility Study</em></h3>
-              <p class="mission-summary">
-                Year-long feasibility study for a small-satellite mission. I owned the
-                communications side — translating top-level mission intent into a
-                preliminary RF architecture and recommending a defensible COTS baseline.
-              </p>
+              <p class="mission-summary">A year-long study of a small satellite. My part was communications: what the mission needed to send down, and what radio and antenna could do it.</p>
               <ul class="mission-points">
-                <li>Converted mission objectives into communications requirements: downlink data volume, contact pass timing, and link-budget drivers.</li>
-                <li>Conducted a structured trade study of COTS radios and antennas using vendor datasheets, with documented assumptions and rationale.</li>
-                <li>Produced subsystem-level interfaces and selection rationale to feed integrated mission-level design reviews.</li>
+                <li>I worked out data volume, pass timing and what drives the link budget.</li>
+                <li>I compared off-the-shelf radios and antennas from their datasheets and wrote down why I chose what I did.</li>
+                <li>I documented the interfaces for the mission design reviews.</li>
               </ul>
             </div>
             <aside class="mission-aside">
@@ -1404,14 +1587,11 @@
                   <span>Requirements</span>
                 </div>
               </div>
-              <a href="pending.html" class="mission-link">
-                Mission Brief <span class="arrow"></span>
-              </a>
+              
             </aside>
           </article>
-
-          <!-- MISSION · L1-HPR -->
-          <article class="mission reveal">
+<!-- MISSION · L1-HPR -->
+          <article id="l1-rocket" class="mission reveal"">
             <div class="mission-meta">
               <span class="mission-id">M-004 · L1-HPR</span>
               <span class="mission-status complete"><span class="dot"></span>Flown</span>
@@ -1420,16 +1600,11 @@
             <div class="mission-body">
               <div class="mission-role">Personal Project — Solo</div>
               <h3 class="mission-title">L1 <em>High-Power Rocket</em></h3>
-              <p class="mission-summary">
-                Designed, built, and flew a Level&nbsp;1 high-power rocket end-to-end. Used
-                CAD and OpenRocket to verify stability margin and configuration before
-                committing to fabrication, then carried the vehicle through assembly and
-                pre-flight checks to a clean launch.
-              </p>
+              <p class="mission-summary">I designed, built and flew a Level 1 rocket on my own, checking stability in CAD and OpenRocket before building.</p>
               <ul class="mission-points">
-                <li>Sized the vehicle in OpenRocket and SolidWorks, evaluating stability margin, CG/CP relationship, and motor selection against airframe constraints.</li>
-                <li>Selected components and executed mechanical assembly, recovery integration, and pre-flight fit checks.</li>
-                <li>Followed launch-day procedures end-to-end, including pad ops and safe recovery — closing the loop from design intent to flown hardware.</li>
+                <li>I checked stability margin, CG and CP, and motor choice in OpenRocket and SolidWorks.</li>
+                <li>I picked the parts, assembled it, put in recovery and checked fit before flight.</li>
+                <li>I ran the pad procedures and recovered it.</li>
               </ul>
             </div>
             <aside class="mission-aside">
@@ -1443,14 +1618,11 @@
                   <span>Fabrication</span>
                 </div>
               </div>
-              <a href="pending.html" class="mission-link">
-                Mission Brief <span class="arrow"></span>
-              </a>
+              
             </aside>
           </article>
-
-          <!-- MISSION · NANOLAB -->
-          <article class="mission reveal">
+<!-- MISSION · NANOLAB -->
+          <article id="composites" class="mission reveal"">
             <div class="mission-meta">
               <span class="mission-id">M-003 · NANOLAB</span>
               <span class="mission-status complete"><span class="dot"></span>Complete</span>
@@ -1459,16 +1631,11 @@
             <div class="mission-body">
               <div class="mission-role">Undergraduate Researcher · UTA Nanoscience Materials Lab</div>
               <h3 class="mission-title">Composite Materials &amp; <em>RF Attenuation</em></h3>
-              <p class="mission-summary">
-                Summer research fabricating carbon-based and graphene-reinforced polymer
-                systems, plus a self-directed experiment on radio-frequency signal
-                attenuation through carbon composites — directly relevant to spacecraft
-                structural and antenna integration choices.
-              </p>
+              <p class="mission-summary">Summer lab research on carbon and graphene polymers, plus my own experiment on how much radio signal carbon composites block.</p>
               <ul class="mission-points">
-                <li>Fabricated carbon-based and graphene-reinforced polymer composites and supported development of experimental materials including graphene oxide and hydrogels.</li>
-                <li>Ran tensile tests and reduced the resulting data, maintaining detailed lab records and technical figures suitable for publication-grade documentation.</li>
-                <li>Designed and operated an in-house antenna experiment to characterize RF signal attenuation through carbon composite materials.</li>
+                <li>I made the composite samples and helped develop materials like graphene oxide and hydrogels.</li>
+                <li>I ran tensile tests, reduced the data and kept the lab records.</li>
+                <li>I set up the antenna experiment myself.</li>
               </ul>
             </div>
             <aside class="mission-aside">
@@ -1482,49 +1649,12 @@
                   <span>Lab Records</span>
                 </div>
               </div>
-              <a href="pending.html" class="mission-link">
-                Mission Brief <span class="arrow"></span>
-              </a>
+              
             </aside>
           </article>
 
-          <!-- MISSION · MAE-3307 -->
-          <article class="mission reveal">
-            <div class="mission-meta">
-              <span class="mission-id">M-002 · MAE-3307</span>
-              <span class="mission-status complete"><span class="dot"></span>Complete</span>
-              <span class="mission-dates">JAN 2025 — MAY 2025</span>
-            </div>
-            <div class="mission-body">
-              <div class="mission-role">Coursework · Spacecraft Attitude Dynamics &amp; Control</div>
-              <h3 class="mission-title">6-DOF <em>Spacecraft Simulation</em></h3>
-              <p class="mission-summary">
-                Course-long set of MATLAB and Simulink projects covering orbital
-                propagation, attitude dynamics, and rendezvous — culminating in a
-                quaternion-based 6-DOF spacecraft model.
-              </p>
-              <ul class="mission-points">
-                <li>Built orbital-propagation, attitude-dynamics, and rendezvous models in MATLAB and Simulink with verification against analytical cases.</li>
-                <li>Implemented a quaternion-based 6-DOF spacecraft simulation, capturing both translational and rotational behavior.</li>
-                <li>Generated technical plots and analysis to evaluate vehicle response under representative mission scenarios.</li>
-              </ul>
-            </div>
-            <aside class="mission-aside">
-              <div class="mission-aside-block">
-                <span class="mission-aside-label">Scope</span>
-                <div class="mission-tags">
-                  <span>MATLAB</span>
-                  <span>Simulink</span>
-                  <span>Quaternions</span>
-                  <span>6-DOF</span>
-                  <span>Orbital Mechanics</span>
-                </div>
-              </div>
-              <a href="pending.html" class="mission-link">
-                Mission Brief <span class="arrow"></span>
-              </a>
-            </aside>
-          </article>
+
+
 
         </div>
       </div>
@@ -1537,7 +1667,7 @@
           <div class="section-num">§ 04 · Education</div>
           <div>
             <h2 class="section-title">Training <em>history</em>.</h2>
-            <p class="section-kicker">Institutions, degrees, and minors on track.</p>
+            <p class="section-kicker">Where I’ve studied.</p>
           </div>
         </header>
 
@@ -1576,7 +1706,7 @@
       <div class="section-num">§ 05 · Coursework</div>
       <div>
         <h2 class="section-title">Selected <em>coursework</em>.</h2>
-        <p class="section-kicker">Courses most relevant to flight systems, spacecraft, avionics, controls, testing, modeling, and design.</p>
+        <p class="section-kicker">The classes closest to the work I want to do.</p>
       </div>
     </header>
 
@@ -1704,9 +1834,7 @@
 
     </div>
 
-    <p style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-mute); margin-top: 20px;">
-      Next training block: Spacecraft Systems Engineering · Flight Dynamics · Aerospace Propulsion · Aerospace Vehicle Design I
-    </p>
+    <p style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-mute); margin-top: 20px;">Spring 2027: Introduction to Automatic Control · Aerospace Vehicle Design II</p>
   </div>
 </section>
 
@@ -1716,8 +1844,8 @@
         <header class="section-head reveal">
           <div class="section-num">§ 06 · Service</div>
           <div>
-            <h2 class="section-title">Leadership &amp; <em>service record</em>.</h2>
-            <p class="section-kicker">Roles held in student organizations and competitive teams.</p>
+            <h2 class="section-title">Leadership.</h2>
+            <p class="section-kicker">Outside of projects.</p>
           </div>
         </header>
 
@@ -1727,12 +1855,8 @@
               <h3 class="lead-org">AIAA at UTA</h3>
               <p class="lead-role">Professional Events Coordinator · Officer</p>
             </div>
-            <p class="lead-body">
-              Coordinate professional speaker events for a 530+ member aerospace
-              organization, working with a 20-officer leadership team to drive industry
-              engagement and student professional development.
-            </p>
-            <div class="lead-dates">FEB 2024 — PRESENT</div>
+            <p class="lead-body">I set up professional speaker events for a chapter of 530+ members, with a 20-officer team.</p>
+            <div class="lead-dates">FEB 2024 — AUG 2025</div>
           </div>
 
           <div class="lead-item">
@@ -1740,11 +1864,7 @@
               <h3 class="lead-org">STC Cybersecurity Club</h3>
               <p class="lead-role">President</p>
             </div>
-            <p class="lead-body">
-              Led four CyberPatriot competition teams through national rounds, organized
-              Capture-the-Flag prep, and built hands-on skill with Windows, Linux, Cisco
-              IOS, and core networking.
-            </p>
+            <p class="lead-body">I led four CyberPatriot teams through national rounds and helped them prep in Windows, Linux and Cisco networking.</p>
             <div class="lead-dates">JAN 2018 — MAR 2020</div>
           </div>
         </div>
@@ -1793,19 +1913,17 @@
           <div class="section-num">§ 07 · Contact</div>
           <div>
             <h2 class="section-title">Open a <em>channel</em>.</h2>
-            <p class="section-kicker">Recruiting · projects · collaboration · technical questions.</p>
+            <p class="section-kicker">Hiring, projects or a technical question, send it.</p>
           </div>
         </header>
 
         <div class="contact-wrap reveal">
-          <h3 class="contact-title">
-            Let's talk <em>flight hardware.</em>
-          </h3>
+          <h3 class="contact-title">Let’s talk <em>spacecraft</em>.</h3>
 
           <div class="contact-channels">
-            <a class="contact-channel" href="/cdn-cgi/l/email-protection#deb3acf0bdb6acb7adaab7bfb0b7bcbfacacbf9eb9b3bfb7b2f0bdb1b3">
+            <a class="contact-channel" href="mailto:mr.christianibarra@gmail.com">
               <span class="ch-label">Email</span>
-              <span class="ch-value"><span class="__cf_email__" data-cfemail="5b36297538332932282f323a3532393a29293a1b3c363a323775383436">[email&#160;protected]</span></span>
+              <span class="ch-value">mr.christianibarra@gmail.com</span>
               <span class="ch-arrow">→</span>
             </a>
             <a class="contact-channel" href="https://linkedin.com/in/ibarra-christian" target="_blank" rel="noopener">
@@ -1835,13 +1953,104 @@
     <div class="container">
       <div class="footer-inner">
         <div>© 2026 · Christian Ibarra</div>
-        <div>Endurance Aero Labs · ARLINGTON · TEXAS</div>
+        <div>Endurance AeroLab · ARLINGTON · TEXAS</div>
         <div>Last Update · <span id="ts">—</span></div>
       </div>
     </div>
   </footer>
 
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="shared.js"></script>
+  <script src="shared.js"></script>
+
+<script>
+  (function () {
+    let seed = 19690720;
+    function rand() {
+      return (seed = (seed * 16807) % 2147483647) / 2147483647;
+    }
+    const l = document.querySelector("#luna").getContext("2d"),
+      im = l.createImageData(720, 720);
+    function noise(x, y) {
+      let t = Math.sin(x * 124.1 + y * 173.3) * 41235;
+      return t - Math.floor(t);
+    }
+    function field(x, y) {
+      let a = Math.floor(x),
+        b = Math.floor(y),
+        u = x - a,
+        v = y - b;
+      return (
+        (1 - v) * ((1 - u) * noise(a, b) + u * noise(a + 1, b)) +
+        v * ((1 - u) * noise(a, b + 1) + u * noise(a + 1, b + 1))
+      );
+    }
+    for (let y = 0; y < 720; y++)
+      for (let x = 0; x < 720; x++) {
+        let X = x / 360 - 1,
+          Y = y / 360 - 1,
+          z = Math.sqrt(1 - X * X - Y * Y);
+        if (!z) continue;
+        let f = 0;
+        for (let i = 2; i <= 256; i *= 2)
+          f +=
+            (field(i * (X + 0.18 * z), i * (Y + 0.23 * z)) - 0.5) / i ** 0.28;
+        let light = Math.max(0, 0.84 * X - 0.43 * Y - 0.33 * z),
+          v =
+            (0.78 + 0.42 * f + 0.13 * rand() - (f < -0.15 ? 0.21 : 0)) *
+              (18 + 244 * light ** 0.46) +
+            12 * (1 - z) ** 5;
+        im.data.set([v + 3, v + 7, v + 14, 255], 4 * (720 * y + x));
+      }
+    l.putImageData(im, 0, 0);
+    for (let i = 0; i < 5500; i++) {
+      let x = rand() * 720,
+        y = rand() * 720,
+        r = 0.25 + rand() ** 7 * 11;
+      if (Math.hypot(x - 360, y - 360) > 352 - r || x - y * 0.52 < 230)
+        continue;
+      l.beginPath();
+      l.arc(x, y, r, 0, 7);
+      l.fillStyle = "#11152223";
+      l.fill();
+      l.beginPath();
+      l.arc(x, y, r, 1, 3.8);
+      l.strokeStyle = "#ffffff30";
+      l.stroke();
+    }
+    let c = document.querySelector("#sky"),
+      ctx = c.getContext("2d");
+    function stars() {
+      let w = c.clientWidth,
+        h = c.clientHeight;
+      c.width = w * 2;
+      c.height = h * 2;
+      ctx.scale(2, 2);
+      seed = 1969;
+      for (let i = 0; i < (w * h) / 720; i++) {
+        let x = w * rand(),
+          y = h * rand(),
+          r = 0.25 + rand() ** 6 * 1.14;
+        ctx.globalAlpha =
+          (0.26 + rand() * 0.74) * (w > 800 && x < w * 0.48 ? 0.55 : 1);
+        ctx.fillStyle = ["#bfe3ff", "#fff7ec", "#e5ebff", "#ffd5a3"][i % 4];
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, 7);
+        ctx.fill();
+        if (i % 61 == 0) {
+          ctx.fillRect(x - 0.35, y - 5, 0.7, 10);
+          ctx.fillRect(x - 4, y - 0.35, 8, 0.7);
+        }
+      }
+    }
+    stars();
+    window.addEventListener("resize", stars);
+    document.querySelector("#toggle").onclick = function () {
+      c.hidden = !c.hidden;
+      this.textContent = c.hidden ? "Stars off" : "Stars on";
+      this.setAttribute("aria-pressed", String(!c.hidden));
+      if (!c.hidden) stars();
+    };
+  })();
+</script>
 
 </body>
 </html>
