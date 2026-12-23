@@ -1,5 +1,5 @@
 /* =================================================================
-   ENDURANCE AERO LABS · SHARED JS
+   ENDURANCE AEROLAB · SHARED JS
    Used by every page. Handles:
      - SITE NAVIGATION (single source of truth — see MISSIONS below)
      - Footer timestamp
@@ -27,21 +27,24 @@
   //                     the real page (e.g. 'cubesat.html').
   // Order top-to-bottom = order shown in the menu.
   // ============================================================
+  const PAGE = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const ON_HOME = (PAGE === '' || PAGE === 'index.html');
+  const HOME_PREFIX = ON_HOME ? '' : 'index.html';
   const MISSIONS = [
+    { id: 'M-008', name: 'Apollo 11 trajectory reconstruction', href: HOME_PREFIX + '#p0' },
+    { id: 'M-009', name: 'Two-axis ball balancing platform', href: HOME_PREFIX + '#p2' },
+    { id: 'M-002', name: 'Target–chaser rendezvous', href: HOME_PREFIX + '#rendezvous' },
     { id: 'M-007', name: 'eal-core01 · Infrastructure Node', href: 'eal-core01.html' },
     { id: 'M-006', name: 'BlueSpear · Avionics/CDH',         href: 'bluespear.html'  },
-    { id: 'M-005', name: 'CubeSat Feasibility',              href: 'pending.html'    },
-    { id: 'M-004', name: 'L1 High-Power Rocket',             href: 'pending.html'    },
-    { id: 'M-003', name: 'Composites & RF',                  href: 'pending.html'    },
-    { id: 'M-002', name: '6-DOF Sim',                        href: 'pending.html'    },
+    { id: 'M-005', name: 'CubeSat Feasibility',              href: HOME_PREFIX + '#cubesat'    },
+    { id: 'M-004', name: 'L1 High-Power Rocket',             href: HOME_PREFIX + '#l1-rocket'    },
+    { id: 'M-003', name: 'Composites & RF',                  href: HOME_PREFIX + '#composites'    },
   ];
 
   // Are we on the homepage? If so, in-page section links can be bare
   // hashes (#missions). On any other page they must be prefixed with
   // index.html so the jump still lands on the homepage section.
-  const PAGE = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  const ON_HOME = (PAGE === '' || PAGE === 'index.html');
-  const HOME_PREFIX = ON_HOME ? '' : 'index.html';
+
 
   // Small helper: escape special chars for safe insertion as HTML
   const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -261,8 +264,8 @@
     const footer = document.createElement('div');
     footer.className = 'mobile-drawer-foot';
     footer.innerHTML = `
-      <span>Endurance Aero Labs</span>
-      <span class="md-foot-status"><span class="status-dot"></span>Available · Summer 2026</span>
+      <span>Endurance AeroLab</span>
+      <span class="md-foot-status"><span class="status-dot"></span>Graduating · May 2027</span>
     `;
     drawer.appendChild(footer);
 
